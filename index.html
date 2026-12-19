@@ -196,9 +196,8 @@
     </div>
     <div class="rate">
       <label class="lhs" for="act-cex"><img class="ic" data-ic="c" alt="">1 Chaos</label><span class="eq">=</span>
-      <div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" data-i18n-ph="cexPh"><span class="u"><img class="ic" data-ic="ex" alt="">Exalted</span></div>
+      <div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" placeholder="14.8"><span class="u"><img class="ic" data-ic="ex" alt="">Exalted</span></div>
     </div>
-    <p class="opt" data-i18n="cexNote">ช่อง 1 Chaos ไม่บังคับ · ถ้ากรอก จะเห็นว่าแลกผ่านสกุลที่สามคุ้มกว่าไหม</p>
     <details class="more">
       <summary><span data-i18n="moreTitle">ตัวเลือกเพิ่มเติม</span></summary>
       <div class="body">
@@ -227,8 +226,8 @@ const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
     cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
-    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", cexPh: "คำนวณให้", cexNote: "ช่อง 1 Chaos ไม่บังคับ · ถ้ากรอก จะเห็นว่าแลกผ่านสกุลที่สามคุ้มกว่าไหม", moreTitle: "ตัวเลือกเพิ่มเติม (ส่วนต่าง)", stStale: " · ราคาอาจเปลี่ยนแล้ว",
-    emptyT: "กรอกราคาแลกในเกมก่อน", emptyD: "ผลลัพธ์จะขึ้นตรงนี้ทันที", emptyEx: "เช่น 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted",
+    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", moreTitle: "ตัวเลือกเพิ่มเติม (ส่วนต่าง)", stStale: " · ราคาอาจเปลี่ยนแล้ว",
+    emptyT: "กรอกราคาแลกในเกมก่อน", emptyD: "ผลลัพธ์จะขึ้นตรงนี้ทันที", emptyEx: "เช่น 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
     fill: "กรอกจำนวนที่มี และราคา 1 Divine เป็น Exalted กับ Chaos ให้ครบก่อน",
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคาที่กรอก", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
@@ -239,9 +238,9 @@ const I18N = {
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
     cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
-    fee: "Spread per swap", cexPh: "auto", cexNote: "The 1 Chaos field is optional · fill it to see whether swapping through the third currency pays off", moreTitle: "More options (spread)", stStale: " · prices may be outdated",
-    emptyT: "Enter the in-game prices first", emptyD: "Your result will appear here right away", emptyEx: "e.g. 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted",
-    fill: "Enter the amount you have and the price of 1 Divine in Exalted and Chaos first.",
+    fee: "Spread per swap", moreTitle: "More options (spread)", stStale: " · prices may be outdated",
+    emptyT: "Enter the in-game prices first", emptyD: "Your result will appear here right away", emptyEx: "e.g. 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
+    fill: "Enter the amount you have and all three prices first.",
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs your prices", bestVia: " · via {m} beats a direct swap",
     swapTo: "Swap to", bestTag: "Best", direct: "Direct", via: "via",
@@ -313,10 +312,10 @@ function render() {
   const out = $("result");
   const have = $("have").value;
   document.querySelectorAll("#curseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
-  const amount = num("amount"), actEx = num("act-ex"), actC = num("act-c");
-  if (!amount || !actEx || !actC) { out.innerHTML = `<div class="empty"><div class="icons">${NAMES.map(n => `<img src="${ICON[n]}" alt="">`).join("")}</div><div class="t">${t("emptyT")}</div><div>${t("emptyD")}</div><div class="ex">${t("emptyEx")}</div></div>`; return; }
+  const amount = num("amount"), actEx = num("act-ex"), actC = num("act-c"), actCex = num("act-cex");
+  if (!amount || !actEx || !actC || !actCex) { out.innerHTML = `<div class="empty"><div class="icons">${NAMES.map(n => `<img src="${ICON[n]}" alt="">`).join("")}</div><div class="t">${t("emptyT")}</div><div>${t("emptyD")}</div><div class="ex">${t("emptyEx")}</div></div>`; return; }
   const fee = Math.max(0, parseFloat($("fee").value) || 0);
-  const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex: num("act-cex"), fee });
+  const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex, fee });
   const [best, second] = r.targets;
   const route = x => (x.useVia ? [have, x.m, x.t] : [have, x.t]).map(cur).join(" → ");
   const tie = Math.abs(best.gain - second.gain) < 0.0005;
