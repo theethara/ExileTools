@@ -86,9 +86,8 @@
   .sec { color:var(--gold2); font-weight:600; font-size:15px; margin:14px 0 8px; }
   .sec:first-child { margin-top:2px; }
   .hint { color:var(--mute); font-size:14px; }
-  .status.ok { color:var(--good); } .status.err { color:var(--bad); }
+  .status.ok { color:var(--good); } .status.err { color:var(--bad); } .status.warn { color:#e0b24a; }
   .priceline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:14px; color:var(--mute); font-size:14px; }
-  button.link { font:inherit; font-size:14px; background:transparent; color:var(--gold); border:1px solid var(--line); border-radius:8px; padding:3px 12px; cursor:pointer; }
   body { display:flex; flex-direction:column; min-height:100vh; }
   main { flex:1 0 auto; width:100%; }
   .leaguebar { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:16px; padding:8px 14px; margin-bottom:12px; }
@@ -139,7 +138,6 @@
   <div class="priceline">
     <span id="status" class="status"></span>
     <span id="midline"></span>
-    <button id="fetch" type="button" class="link" data-i18n="reload">โหลดราคาใหม่</button>
   </div>
 
   <details id="adv">
@@ -174,7 +172,7 @@
 <script>
 const I18N = {
   th: {
-    title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี", reload: "โหลดราคาใหม่",
+    title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
     advTitle: "ราคาในเกม และส่วนต่าง", advSub: "ไม่กรอก = ใช้ราคากลาง",
     advHint: "กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน",
     fee: "ส่วนต่างต่อการแลก 1 ครั้ง", refTitle: "ราคากลาง (มูลค่าอ้างอิง)", league: "ลีก",
@@ -184,10 +182,10 @@ const I18N = {
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคากลาง", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
     swapTo: "แลกเป็น", bestTag: "ดีที่สุด", direct: "ตรง", via: "ผ่าน",
     loopWin: "วนแลก {p} ได้กลับมา {g} ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)", loopNone: "วนแลกครบรอบไม่มีกำไร (ดีสุด {g})",
-    stLoading: "กำลังโหลดราคา...", stMins: "poe.ninja · {n} นาทีที่แล้ว", stDate: "poe.ninja · {d}", stErr: "โหลดราคาไม่ได้ ({e}) · กรอกราคาเองได้",
+    stLoading: "กำลังโหลดราคา...", stAt: "ดึงราคาจาก poe.ninja ล่าสุด {d}", today: "วันนี้", stErr: "โหลดราคาไม่ได้ ({e}) · กรอกราคาเองได้",
   },
   en: {
-    title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have", reload: "Reload prices",
+    title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
     advTitle: "In-game prices & spread", advSub: "Leave blank = use reference price",
     advHint: "Fill in only the pairs where the in-game Exchange price differs from the reference price. Profit comes from pairs whose prices disagree.",
     fee: "Spread per swap", refTitle: "Reference price", league: "League",
@@ -197,7 +195,7 @@ const I18N = {
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs reference", bestVia: " · via {m} beats a direct swap",
     swapTo: "Swap to", bestTag: "Best", direct: "Direct", via: "via",
     loopWin: "Looping {p} returns {g} per round (in-game prices disagree)", loopNone: "Looping back gives no profit (best {g})",
-    stLoading: "Loading prices...", stMins: "poe.ninja · {n} min ago", stDate: "poe.ninja · {d}", stErr: "Could not load prices ({e}) · enter them by hand",
+    stLoading: "Loading prices...", stAt: "Prices from poe.ninja, last fetched {d}", today: "today", stErr: "Could not load prices ({e}) · enter them by hand",
   },
 };
 let LANG = "th";
@@ -205,7 +203,7 @@ try { const l = localStorage.getItem("exiletools-lang"); if (l === "th" || l ===
 const t = (k, v = {}) => (I18N[LANG][k] ?? I18N.th[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
 let statusState = null;
 function setStatus(cls, key, vars) { statusState = { cls, key, vars }; paintStatus(); }
-function paintStatus() { const st = $("status"); if (!statusState) { st.textContent = ""; return; } st.className = "status " + statusState.cls; st.textContent = t(statusState.key, statusState.vars); }
+function paintStatus() { const st = $("status"); if (!statusState) { st.textContent = ""; return; } st.className = "status " + statusState.cls; const v = typeof statusState.vars === "function" ? statusState.vars() : statusState.vars; st.textContent = t(statusState.key, v); }
 function applyLang() {
   document.documentElement.lang = LANG;
   document.title = (IS_DEV ? "[DEV] " : "") + t("title");
@@ -291,28 +289,34 @@ const leagueLabel = l => l.name.replace(/^HC /, "") + " · " + (l.kind === "hard
 function fillLeagues() {
   const sel = $("league");
   sel.innerHTML = DATA.map(l => `<option value="${l.id}">${leagueLabel(l)}</option>`).join("");
-  let want = null; try { want = localStorage.getItem("exiletools-league"); } catch (e) {}
+  let want = sel.value || null; if (!want) { try { want = localStorage.getItem("exiletools-league"); } catch (e) {} }
   sel.value = DATA.some(l => l.id === want) ? want : DATA[0].id;
 }
-function applyLeague() {
+let midEdited = false;
+function applyLeague(force) {
+  if (midEdited && !force) return;
   const l = DATA.find(x => x.id === $("league").value) || DATA[0];
   $("mid-ex").value = l.dv_ex; $("mid-c").value = l.dv_c;
 }
 
+const fmtAt = iso => {
+  const d = new Date(iso), loc = LANG === "th" ? "th-TH" : "en-US";
+  const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: false }) + (LANG === "th" ? " น." : "");
+  return d.toDateString() === new Date().toDateString() ? t("today") + " " + time : d.toLocaleDateString(loc, { day: "numeric", month: "short" }) + " " + time;
+};
 async function fetchRates() {
-  setStatus("", "stLoading");
+  if (!DATA.length) setStatus("", "stLoading");
   try {
     const res = await fetch("rates.json?" + Date.now());
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
     DATA = d.leagues || [{ id: d.league, name: d.league, kind: "softcore", dv_ex: d.dv_ex, dv_c: d.dv_c }];   // รูปแบบเก่า = ลีกเดียว
     fillLeagues(); applyLeague();
-    const mins = Math.max(0, Math.round((Date.now() - new Date(d.updated)) / 60000));
-    if (mins < 90) setStatus("ok", "stMins", { n: mins });
-    else setStatus("ok", "stDate", { d: new Date(d.updated).toLocaleString(LANG === "th" ? "th-TH" : "en-US") });
+    const stale = Date.now() - new Date(d.updated) > 120 * 60000;   // เกิน 2 ชั่วโมง = เตือน
+    setStatus(stale ? "warn" : "ok", "stAt", () => ({ d: fmtAt(d.updated) }));
     render();
   } catch (e) {
-    setStatus("err", "stErr", { e: e.message });
+    if (!DATA.length) setStatus("err", "stErr", { e: e.message });   // มีราคาเดิมอยู่แล้ว = คงไว้ ไม่ทับด้วย error
   }
 }
 
@@ -321,12 +325,14 @@ try { const s = JSON.parse(localStorage.getItem("exiletools") || "{}"); SAVED.fo
 if (["act-ex", "act-c", "act-cex"].some(i => $(i).value) || parseFloat($("fee").value) > 0) $("adv").open = true;
 const save = () => { try { localStorage.setItem("exiletools", JSON.stringify(Object.fromEntries(SAVED.map(i => [i, $(i).value])))); } catch (e) {} };
 document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => { save(); render(); }));
+["mid-ex", "mid-c"].forEach(id => $(id).addEventListener("input", () => { midEdited = true; }));
 document.querySelectorAll("#curseg button").forEach(b => b.addEventListener("click", () => { $("have").value = b.dataset.cur; save(); render(); }));
-$("fetch").addEventListener("click", fetchRates);
-$("league").addEventListener("change", () => { try { localStorage.setItem("exiletools-league", $("league").value); } catch (e) {} applyLeague(); render(); });
+$("league").addEventListener("change", () => { try { localStorage.setItem("exiletools-league", $("league").value); } catch (e) {} midEdited = false; applyLeague(true); render(); });
 document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => { LANG = b.dataset.lang; try { localStorage.setItem("exiletools-lang", LANG); } catch (e) {} applyLang(); }));
 applyLang();
 fetchRates();
+setInterval(fetchRates, 10 * 60 * 1000);                       // เปิดค้างไว้ก็ได้ราคาใหม่เอง
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchRates(); });
 </script>
 </body>
 </html>
