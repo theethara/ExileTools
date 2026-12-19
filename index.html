@@ -109,8 +109,8 @@
     .have #curseg button { font-size:14px; padding:10px 8px; } .have #curseg .ic { display:none; }
   }
   @media (max-width:360px) {
-    .have .have-row { padding-left:12px; gap:4px; } .have #amount { font-size:26px; }
-    .have #curseg button { font-size:13px; padding:10px 6px; }
+    .panel .have .have-row { padding-left:12px; gap:4px; } .panel .have #amount { font-size:26px; }
+    .panel .have #curseg button { font-size:13px; padding:10px 6px; }
   }
   /* no native spinner arrows: custom - / + buttons instead */
   input[type=number] { -moz-appearance:textfield; appearance:textfield; }
@@ -118,6 +118,15 @@
   .stepper { display:flex; gap:4px; flex:none; margin-left:2px; }
   .stepper button { width:32px; height:32px; border:1px solid var(--line); border-radius:9px; background:rgba(214,170,80,.08); color:var(--gold2); font:inherit; font-size:20px; font-weight:600; line-height:1; cursor:pointer; padding:0; }
   .stepper button:hover { background:rgba(214,170,80,.2); } .stepper button:active { transform:scale(.94); }
+  .rates-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .rates-head .cap { margin:0 0 4px; }
+  .clear { border:1px solid var(--line); background:transparent; color:var(--mute); font:inherit; font-size:13px; padding:4px 12px; border-radius:99px; cursor:pointer; }
+  .clear:hover { color:var(--text); border-color:var(--gold); }
+  .have .stepper { margin-right:4px; }
+  @media (max-width:420px) {
+    .panel .have .have-row { flex-wrap:wrap; padding:8px 8px 8px 14px; row-gap:8px; }
+    .panel .have #amount { order:1; flex:1 1 90px; } .panel .have .stepper { order:2; } .panel .have #curseg { order:3; width:100%; display:flex; } .panel .have #curseg button { flex:1 1 0; }
+  }
   p.opt { margin:2px 0 0; color:var(--mute); font-size:13px; }
   details.more { margin-top:14px; background:none; border:0; border-radius:0; }
   details.more summary { padding:6px 0; font-weight:500; font-size:14px; color:var(--mute); justify-content:flex-start; }
@@ -190,7 +199,7 @@
   </section>
 
   <section class="rates">
-    <h3 class="cap"><span class="step">2</span><span data-i18n="ratesTitle">ราคาแลกในเกม</span></h3>
+    <div class="rates-head"><h3 class="cap"><span class="step">2</span><span data-i18n="ratesTitle">ราคาแลกในเกม</span></h3><button type="button" id="clear" class="clear" data-i18n="clear">ล้างทั้งหมด</button></div>
     <p class="hint" data-i18n="ratesHint">กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก</p>
     <div class="rate">
       <label class="lhs" for="act-c"><img class="ic" data-ic="dv" alt="">1 Divine</label><span class="eq">=</span>
@@ -231,7 +240,7 @@
 const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
-    cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
+    cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", clear: "ล้างทั้งหมด", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
     fee: "ส่วนต่างต่อการแลก 1 ครั้ง", moreTitle: "ตัวเลือกเพิ่มเติม (ส่วนต่าง)", stStale: " · ราคาอาจเปลี่ยนแล้ว",
     emptyT: "กรอกราคาแลกในเกมก่อน", emptyD: "ผลลัพธ์จะขึ้นตรงนี้ทันที", emptyEx: "เช่น 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
     fill: "กรอกจำนวนที่มี และราคา 1 Divine เป็น Exalted กับ Chaos ให้ครบก่อน",
@@ -243,7 +252,7 @@ const I18N = {
   },
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
-    cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
+    cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", clear: "Clear all", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
     fee: "Spread per swap", moreTitle: "More options (spread)", stStale: " · prices may be outdated",
     emptyT: "Enter the in-game prices first", emptyD: "Your result will appear here right away", emptyEx: "e.g. 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
     fill: "Enter the amount you have and all three prices first.",
@@ -357,9 +366,9 @@ try {
 } catch (e) {}
 if (parseFloat($("fee").value) > 0) document.querySelector("details.more").open = true;
 document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("focus", () => el.select()));
-const STEPS = { "act-c": 0.1, "act-ex": 1, "act-cex": 0.1, "fee": 0.1 };   // size of one - / + click
+const STEPS = { "amount": 1, "act-c": 0.1, "act-ex": 1, "act-cex": 0.1, "fee": 0.1 };   // size of one - / + click
 Object.entries(STEPS).forEach(([id, step]) => {
-  const box = $(id).closest(".in"), wrap = document.createElement("span");
+  const box = $(id).closest(".in") || $(id).closest(".have-row"), wrap = document.createElement("span");
   wrap.className = "stepper";
   wrap.innerHTML = '<button type="button" aria-label="-">&minus;</button><button type="button" aria-label="+">+</button>';
   [-1, 1].forEach((dir, i) => wrap.children[i].addEventListener("click", () => {
@@ -367,7 +376,12 @@ Object.entries(STEPS).forEach(([id, step]) => {
     $(id).value = String(Math.max(0, Math.round((cur + dir * step) * 1e4) / 1e4));
     $(id).dispatchEvent(new Event("input"));
   }));
-  box.appendChild(wrap);
+  if (id === "amount") box.insertBefore(wrap, $("curseg")); else box.appendChild(wrap);
+});
+$("clear").addEventListener("click", () => {   // reset prices, amount, spread and the entry time
+  ["act-c", "act-ex", "act-cex"].forEach(i => { $(i).value = ""; });
+  $("amount").value = "1"; $("fee").value = "0"; ratesAt = null;
+  paintStatus(); save(); render();
 });
 document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("wheel", () => el.blur(), { passive: true }));   // scrolling the page must not change a value
 const save = () => { try { localStorage.setItem("exiletools", JSON.stringify({ ...Object.fromEntries(SAVED.map(i => [i, $(i).value])), ratesAt })); } catch (e) {} };
