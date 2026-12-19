@@ -88,6 +88,15 @@
   .hint { color:var(--mute); font-size:14px; }
   .status.ok { color:var(--good); } .status.err { color:var(--bad); } .status.warn { color:#e0b24a; }
   #nlink { color:var(--gold); text-decoration:none; } #nlink:hover { text-decoration:underline; }
+  .layout { display:flex; flex-direction:column; }
+  .col-in, .col-out { display:contents; }           /* narrow screens: one column, order below */
+  .leaguebar { order:1; } .have { order:2; } .col-out > #result { order:3; } .priceline { order:4; } #adv { order:5; }
+  @media (min-width:900px) {
+    main, footer { max-width:1080px; }
+    .col-in, .col-out { display:block; }
+    .layout { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:0 32px; align-items:start; }
+    .layout .col-in > :first-child, .layout .col-out > :first-child { margin-top:0; }
+  }
   .priceline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:14px; color:var(--mute); font-size:14px; }
   body { display:flex; flex-direction:column; min-height:100vh; }
   main { flex:1 0 auto; width:100%; }
@@ -116,6 +125,8 @@
   </header>
   <div class="orn"></div>
 
+  <div class="layout">
+  <div class="col-in">
   <section class="leaguebar">
     <label for="league" data-i18n="league">ลีก</label>
     <select id="league" aria-label="League"></select>
@@ -134,15 +145,7 @@
     </div>
   </section>
 
-  <section id="result" aria-live="polite"></section>
-
-  <div class="priceline">
-    <span id="status" class="status"></span>
-    <span id="midline"></span>
-    <a id="nlink" target="_blank" rel="noopener" data-i18n="ninja">เปิดดูบน poe.ninja ↗</a>
-  </div>
-
-  <details id="adv">
+  <details id="adv" class="in-adv">
     <summary><span data-i18n="advTitle">ราคาในเกม และส่วนต่าง</span><span class="hint" data-i18n="advSub">ไม่กรอก = ใช้ราคากลาง</span></summary>
     <div class="body">
       <p class="hint" style="margin-top:0" data-i18n="advHint">กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน</p>
@@ -160,7 +163,17 @@
       <p class="hint" data-i18n="refNote">ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้</p>
     </div>
   </details>
+  </div>
+  <div class="col-out">
+  <section id="result" aria-live="polite"></section>
 
+  <div class="priceline">
+    <span id="status" class="status"></span>
+    <span id="midline"></span>
+    <a id="nlink" target="_blank" rel="noopener" data-i18n="ninja">เปิดดูบน poe.ninja ↗</a>
+  </div>
+  </div>
+  </div>
 </main>
 
 <footer>
