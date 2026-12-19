@@ -28,7 +28,7 @@
             padding:2px 4px; outline:none; font-family:inherit; }
   #amount:focus { border-color:var(--gold); }
   .seg { display:flex; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; }
-  .seg button { border:0; background:transparent; color:var(--mute); font:inherit; font-weight:700; font-size:18px; padding:8px 18px; border-radius:9px; cursor:pointer; }
+  .seg button { border:0; background:transparent; color:var(--mute); font:inherit; font-weight:700; font-size:16px; padding:8px 13px; border-radius:9px; cursor:pointer; }
   .seg button[aria-pressed=true] { background:var(--gold); color:#1a1408; }
 
   /* คำแนะนำ */
@@ -88,9 +88,9 @@
     <div class="have-row">
       <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1" aria-label="จำนวนที่มี">
       <div class="seg" role="group" aria-label="สกุลที่มี">
-        <button type="button" data-cur="dv" class="cur-dv">dv</button>
-        <button type="button" data-cur="ex" class="cur-ex">ex</button>
-        <button type="button" data-cur="c" class="cur-c">c</button>
+        <button type="button" data-cur="dv" class="cur-dv">Divine</button>
+        <button type="button" data-cur="ex" class="cur-ex">Exalted</button>
+        <button type="button" data-cur="c" class="cur-c">Chaos</button>
       </div>
       <input id="have" type="hidden" value="dv">
     </div>
@@ -109,15 +109,15 @@
     <div class="body">
       <p class="hint" style="margin-top:0">กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน</p>
       <div class="grid">
-        <div class="f"><label for="act-ex">1 dv =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any"><span class="u">ex</span></div></div>
-        <div class="f"><label for="act-c">1 dv =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any"><span class="u">c</span></div></div>
-        <div class="f"><label for="act-cex">1 c =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any"><span class="u">ex</span></div></div>
+        <div class="f"><label for="act-ex">1 Divine =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any"><span class="u">Exalted</span></div></div>
+        <div class="f"><label for="act-c">1 Divine =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any"><span class="u">Chaos</span></div></div>
+        <div class="f"><label for="act-cex">1 Chaos =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any"><span class="u">Exalted</span></div></div>
         <div class="f"><label for="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
       </div>
       <div class="sec">ราคากลาง (มูลค่าอ้างอิง)</div>
       <div class="grid">
-        <div class="f"><label for="mid-ex">1 dv =</label><div class="in"><input id="mid-ex" type="number" inputmode="decimal" min="0" step="any" value="300"><span class="u">ex</span></div></div>
-        <div class="f"><label for="mid-c">1 dv =</label><div class="in"><input id="mid-c" type="number" inputmode="decimal" min="0" step="any" value="21.35"><span class="u">c</span></div></div>
+        <div class="f"><label for="mid-ex">1 Divine =</label><div class="in"><input id="mid-ex" type="number" inputmode="decimal" min="0" step="any" value="300"><span class="u">Exalted</span></div></div>
+        <div class="f"><label for="mid-c">1 Divine =</label><div class="in"><input id="mid-c" type="number" inputmode="decimal" min="0" step="any" value="21.35"><span class="u">Chaos</span></div></div>
         <div class="f"><label for="league">ลีก</label><div class="in"><input id="league" type="text" value="Conquerors of Wraeclast" readonly></div></div>
       </div>
       <p class="hint">ราคากลางอัปเดตอัตโนมัติทุก ~15 นาที · โหลดไม่ได้ก็กรอกเองได้</p>
@@ -132,6 +132,7 @@
 
 <script>
 const NAMES = ["dv", "ex", "c"];
+const FULL = { dv: "Divine", ex: "Exalted", c: "Chaos" };
 const $ = id => document.getElementById(id);
 if (/\/dev\/?$/.test(location.pathname)) { $("envtag").textContent = "DEV"; document.title = "[DEV] " + document.title; }
 { const v = "__VERSION__"; if (/^\d/.test(v)) $("ver").textContent = "v" + v; }
@@ -164,7 +165,7 @@ function compute({ amount, have, midEx, midC, actEx, actC, actCex, fee }) {
 const fmt = n => n >= 100 ? n.toLocaleString("en-US", { maximumFractionDigits: 2 }) : n.toLocaleString("en-US", { maximumFractionDigits: 4 });
 const pct = g => (g >= 0 ? "+" : "") + (g * 100).toFixed(2) + "%";
 const gcls = g => g > 0.00005 ? "pos" : g < -0.00005 ? "neg" : "zero";
-const cur = n => `<span class="cur-${n}">${n}</span>`;
+const cur = n => `<span class="cur-${n}">${FULL[n]}</span>`;
 
 function render() {
   const out = $("result");
@@ -180,14 +181,14 @@ function render() {
   const tie = Math.abs(best.gain - second.gain) < 0.0005;
   const reco = tie
     ? `<div class="big">แลกเป็น ${cur(best.t)} หรือ ${cur(second.t)} ได้เท่ากัน</div><div class="sub">มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้</div>`
-    : `<div class="big">แนะนำ: แลกเป็น ${cur(best.t)} ★</div><div class="sub">ได้ <span class="num">${fmt(best.got)}</span> ${best.t} · มูลค่า ${pct(best.gain)} เทียบราคากลาง${best.useVia ? ` · ผ่าน ${best.m} ได้มากกว่าแลกตรง` : ""}</div>`;
+    : `<div class="big">แนะนำ: แลกเป็น ${cur(best.t)} ★</div><div class="sub">ได้ <span class="num">${fmt(best.got)}</span> ${FULL[best.t]} · มูลค่า ${pct(best.gain)} เทียบราคากลาง${best.useVia ? ` · ผ่าน ${FULL[best.m]} ได้มากกว่าแลกตรง` : ""}</div>`;
   const cards = r.targets.map((x, i) => `
     <div class="card ${i === 0 && !tie ? "best" : ""}">
       ${i === 0 && !tie ? '<span class="tag">ดีที่สุด</span>' : ""}
       <div class="to">แลกเป็น ${cur(x.t)}</div>
-      <div class="amt num cur-${x.t}">${fmt(x.got)}<small>${x.t}</small></div>
+      <div class="amt num cur-${x.t}">${fmt(x.got)}<small>${FULL[x.t]}</small></div>
       <span class="gain ${gcls(x.gain)}">${pct(x.gain)}</span>
-      <div class="route">${route(x)}<br>ตรง <b class="num">${fmt(x.direct)}</b> · ผ่าน ${x.m} <b class="num">${fmt(x.via)}</b></div>
+      <div class="route">${route(x)}<br>ตรง <b class="num">${fmt(x.direct)}</b> · ผ่าน ${FULL[x.m]} <b class="num">${fmt(x.via)}</b></div>
     </div>`).join("");
   const cy = r.cycle;
   const loop = cy.gain > 0.00005
