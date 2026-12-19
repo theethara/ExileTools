@@ -128,10 +128,6 @@
     .panel .have #amount { order:1; flex:1 1 90px; } .panel .have .stepper { order:2; } .panel .have #curseg { order:3; width:100%; display:flex; } .panel .have #curseg button { flex:1 1 0; }
   }
   p.opt { margin:2px 0 0; color:var(--mute); font-size:13px; }
-  details.more { margin-top:14px; background:none; border:0; border-radius:0; }
-  details.more summary { padding:6px 0; font-weight:500; font-size:14px; color:var(--mute); justify-content:flex-start; }
-  details.more summary::after { margin-left:4px; }
-  details.more .body { padding:8px 0 0; }
   .empty { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:34px 18px; border:1.5px dashed var(--line); border-radius:16px; color:var(--mute); }
   .empty .icons { display:flex; gap:10px; } .empty .icons img { height:44px; width:44px; object-fit:contain; opacity:.85; }
   .empty .t { color:var(--text); font-weight:700; font-size:17px; } .empty .ex { font-size:14px; }
@@ -213,12 +209,6 @@
       <label class="lhs" for="act-cex"><img class="ic" data-ic="c" alt="">1 Chaos</label><span class="eq">=</span>
       <div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" placeholder="14.8"><span class="u"><img class="ic" data-ic="ex" alt="">Exalted</span></div>
     </div>
-    <details class="more">
-      <summary><span data-i18n="moreTitle">ตัวเลือกเพิ่มเติม</span></summary>
-      <div class="body">
-        <div class="f"><label for="fee" data-i18n="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
-      </div>
-    </details>
   </section>
   </div>
   <div class="col-out">
@@ -241,7 +231,7 @@ const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
     cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", clear: "ล้างทั้งหมด", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
-    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", moreTitle: "ตัวเลือกเพิ่มเติม (ส่วนต่าง)", stStale: " · ราคาอาจเปลี่ยนแล้ว",
+    stStale: " · ราคาอาจเปลี่ยนแล้ว",
     emptyT: "กรอกราคาแลกในเกมก่อน", emptyD: "ผลลัพธ์จะขึ้นตรงนี้ทันที", emptyEx: "เช่น 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
     fill: "กรอกจำนวนที่มี และราคา 1 Divine เป็น Exalted กับ Chaos ให้ครบก่อน",
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
@@ -253,7 +243,7 @@ const I18N = {
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
     cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", clear: "Clear all", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
-    fee: "Spread per swap", moreTitle: "More options (spread)", stStale: " · prices may be outdated",
+    stStale: " · prices may be outdated",
     emptyT: "Enter the in-game prices first", emptyD: "Your result will appear here right away", emptyEx: "e.g. 1 Divine = 19.25 Chaos · 1 Divine = 285 Exalted · 1 Chaos = 14.8 Exalted",
     fill: "Enter the amount you have and all three prices first.",
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
@@ -329,8 +319,7 @@ function render() {
   document.querySelectorAll("#curseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
   const amount = num("amount"), actEx = num("act-ex"), actC = num("act-c"), actCex = num("act-cex");
   if (!amount || !actEx || !actC || !actCex) { out.innerHTML = `<div class="empty"><div class="icons">${NAMES.map(n => `<img src="${ICON[n]}" alt="">`).join("")}</div><div class="t">${t("emptyT")}</div><div>${t("emptyD")}</div><div class="ex">${t("emptyEx")}</div></div>`; return; }
-  const fee = Math.max(0, parseFloat($("fee").value) || 0);
-  const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex, fee });
+  const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex, fee: 0 });
   const [best, second] = r.targets;
   const route = x => (x.useVia ? [have, x.m, x.t] : [have, x.t]).map(cur).join(" → ");
   const tie = Math.abs(best.gain - second.gain) < 0.0005;
@@ -357,16 +346,15 @@ const fmtAt = iso => {
   const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: false }) + (LANG === "th" ? " น." : "");
   return d.toDateString() === new Date().toDateString() ? t("today") + " " + time : d.toLocaleDateString(loc, { day: "numeric", month: "short" }) + " " + time;
 };
-const SAVED = ["amount", "have", "act-ex", "act-c", "act-cex", "fee"];
+const SAVED = ["amount", "have", "act-ex", "act-c", "act-cex"];
 const RATE_IDS = ["act-ex", "act-c", "act-cex"];
 try {
   const sv = JSON.parse(localStorage.getItem("exiletools") || "{}");
   SAVED.forEach(i => { if (sv[i] != null) $(i).value = sv[i]; });
   if (sv.ratesAt) ratesAt = sv.ratesAt;
 } catch (e) {}
-if (parseFloat($("fee").value) > 0) document.querySelector("details.more").open = true;
 document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("focus", () => el.select()));
-const STEPS = { "amount": 1, "act-c": 0.1, "act-ex": 1, "act-cex": 0.1, "fee": 0.1 };   // size of one - / + click
+const STEPS = { "amount": 1, "act-c": 0.1, "act-ex": 1, "act-cex": 0.1 };   // size of one - / + click
 Object.entries(STEPS).forEach(([id, step]) => {
   const box = $(id).closest(".in") || $(id).closest(".have-row"), wrap = document.createElement("span");
   wrap.className = "stepper";
@@ -380,7 +368,7 @@ Object.entries(STEPS).forEach(([id, step]) => {
 });
 $("clear").addEventListener("click", () => {   // reset prices, amount, spread and the entry time
   ["act-c", "act-ex", "act-cex"].forEach(i => { $(i).value = ""; });
-  $("amount").value = "1"; $("fee").value = "0"; ratesAt = null;
+  $("amount").value = "1"; ratesAt = null;
   paintStatus(); save(); render();
 });
 document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("wheel", () => el.blur(), { passive: true }));   // scrolling the page must not change a value
