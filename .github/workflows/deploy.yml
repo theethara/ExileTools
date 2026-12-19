@@ -1,0 +1,46 @@
+name: deploy
+# main -> https://theethara.github.io/ExileTools/        (prod)
+# dev  -> https://theethara.github.io/ExileTools/dev/    (dev)
+# Rebuilt on every push to main/dev and every 15 minutes so rates.json stays fresh. Nothing is committed back.
+on:
+  push:
+    branches: [main, dev]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      LEAGUE: Conquerors of Wraeclast
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main }
+      - uses: actions/checkout@v4
+        with: { ref: dev, path: dev }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: build site (main at /, dev at /dev/)
+        run: |
+          mkdir -p site/dev
+          cp main/index.html site/
+          cp dev/index.html site/dev/
+          (cd site && python ../main/fetch_rates.py)
+          cp site/rates.json site/dev/rates.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
