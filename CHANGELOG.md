@@ -1,12 +1,12 @@
 # Changelog
 
 All notable changes to ExileTools. The current version is in `VERSION` and shown at the bottom of the page.
-Versioning: **major** = changed how it is used · **minor** = new feature · **patch** = bug fix.
+Versioning: `0.x` = still being tested; `1.0.0` is released only when everything is complete and verified by the owner. After that: **major** = changed how it is used · **minor** = new feature · **patch** = bug fix.
 Every pull request from `dev` to `main` bumps `VERSION` and adds an entry here.
 
-## 1.0.0 — 2026-12-20
+## 0.0.1 — 2026-12-20
 
-First release.
+First pre-release, for the owner to test alone.
 
 - Currency swap calculator for Divine (dv), Exalted (ex) and Chaos (c): enter what you hold and it shows which swap gives the most, either directly or through the third currency, with the value change against the reference price.
 - Shows whether swapping in a loop (for example dv → c → ex → dv) makes a profit, when the in-game prices disagree with each other.
