@@ -68,12 +68,14 @@
 
   <section class="card" id="result" aria-live="polite"></section>
   <p class="hint">ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games.</p>
+  <p class="hint" id="ver"></p>
 </main>
 
 <script>
 const NAMES = ["dv", "ex", "c"];
 const $ = id => document.getElementById(id);
 if (/\/dev\/?$/.test(location.pathname)) { $("envtag").textContent = "DEV"; document.title = "[DEV] " + document.title; }
+{ const v = "__VERSION__"; if (/^\d/.test(v)) $("ver").textContent = "v" + v; }
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) && v > 0 ? v : null; };
 
 // ===== คำนวณ (แยกเป็นฟังก์ชันล้วน ทดสอบได้) =====

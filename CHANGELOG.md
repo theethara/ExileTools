@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to ExileTools. The current version is in `VERSION` and shown at the bottom of the page.
+Versioning: **major** = changed how it is used · **minor** = new feature · **patch** = bug fix.
+Every pull request from `dev` to `main` bumps `VERSION` and adds an entry here.
+
+## 1.0.0 — 2026-12-20
+
+First release.
+
+- Currency swap calculator for Divine (dv), Exalted (ex) and Chaos (c): enter what you hold and it shows which swap gives the most, either directly or through the third currency, with the value change against the reference price.
+- Shows whether swapping in a loop (for example dv → c → ex → dv) makes a profit, when the in-game prices disagree with each other.
+- Reference prices load automatically from poe.ninja about every 15 minutes. In-game exchange prices and the per-swap spread (%) can be entered by hand.
+- Production at `/` and a separate dev copy at `/dev/` marked with a DEV badge.

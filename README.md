@@ -16,6 +16,10 @@ ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding
 
 Flow: commit to `dev` → check `/dev/` → open a pull request `dev` → `main` → merge to release. Do not push to `main` directly.
 
+## Versions
+
+Current version: see `VERSION`. History: see [CHANGELOG.md](CHANGELOG.md). Each PR from `dev` to `main` bumps `VERSION` and adds a changelog entry in the same PR.
+
 ## How it deploys
 
 `.github/workflows/deploy.yml` builds one site from both branches (main at `/`, dev at `/dev/`), fetches fresh prices from poe.ninja into `rates.json` (not committed), and publishes to GitHub Pages. It runs on every push to `main` or `dev` and every 15 minutes. Change the league with `LEAGUE` in that file.
