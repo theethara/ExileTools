@@ -5,70 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExileTools · แลก Currency PoE2</title>
 <style>
-  :root { --bg:#14120f; --card:#1f1b16; --line:#3a3228; --text:#e8dfd0; --mute:#9a8f7c; --gold:#d6a84a; --good:#6fcf7f; --bad:#e07060; }
+  :root {
+    --bg:#0f0d0a; --panel:#1a1713; --panel2:#221e18; --line:#3a3226; --text:#efe6d4; --mute:#a39784;
+    --gold:#d9b25a; --gold2:#f0d28a; --good:#7bd88f; --bad:#e8806f;
+    --dv:#8fc4ff; --ex:#f0d28a; --c:#f08c52;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 "Segoe UI",Tahoma,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:20px 16px 48px; }
-  h1 { font-size:22px; margin:0 0 2px; color:var(--gold); }
-  #envtag:empty { display:none; } #envtag { font-size:12px; background:#c0392b; color:#fff; padding:2px 8px; border-radius:4px; vertical-align:middle; }
-  h2 { font-size:16px; margin:0 0 10px; }
-  .sub { color:var(--mute); margin:0 0 18px; font-size:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
-  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:8px 0; }
-  .row label { min-width:120px; color:var(--mute); font-size:14px; }
-  input, select, button { background:#2a241d; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 10px; font:inherit; }
-  input[type=number] { width:130px; }
-  input#league { width:230px; }
-  button { cursor:pointer; background:var(--gold); color:#1a1408; border:0; font-weight:600; }
-  .hint { color:var(--mute); font-size:13px; }
+  body { margin:0; background:radial-gradient(1000px 500px at 50% -150px,#2a2216 0,var(--bg) 70%) no-repeat, var(--bg); color:var(--text);
+         font:17px/1.5 "Segoe UI",Tahoma,"Noto Sans Thai",sans-serif; -webkit-font-smoothing:antialiased; }
+  main { max-width:600px; margin:0 auto; padding:22px 16px 40px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  h1 { font-size:24px; letter-spacing:.3px; margin:0; color:var(--gold2); font-weight:700; }
+  #envtag { font-size:12px; background:#c0392b; color:#fff; padding:2px 9px; border-radius:99px; font-weight:700; }
+  #envtag:empty { display:none; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ช่องกรอกหลัก */
+  .have { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+  .have label.cap { display:block; color:var(--mute); font-size:14px; margin-bottom:6px; }
+  .have-row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #amount { flex:1 1 150px; min-width:0; font-size:34px; font-weight:700; background:transparent; color:var(--text); border:0; border-bottom:2px solid var(--line);
+            padding:2px 4px; outline:none; font-family:inherit; }
+  #amount:focus { border-color:var(--gold); }
+  .seg { display:flex; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:3px; gap:3px; }
+  .seg button { border:0; background:transparent; color:var(--mute); font:inherit; font-weight:700; font-size:18px; padding:8px 18px; border-radius:9px; cursor:pointer; }
+  .seg button[aria-pressed=true] { background:var(--gold); color:#1a1408; }
+
+  /* คำแนะนำ */
+  .reco { margin:18px 2px 12px; }
+  .reco .big { font-size:22px; font-weight:700; line-height:1.3; }
+  .reco .sub { color:var(--mute); font-size:15px; margin-top:2px; }
+  .cur-dv { color:var(--dv); } .cur-ex { color:var(--ex); } .cur-c { color:var(--c); }
+
+  /* การ์ดผล */
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:480px) { .cards { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; position:relative; }
+  .card.best { border-color:var(--gold); box-shadow:0 0 0 1px rgba(217,178,90,.35), 0 8px 24px rgba(217,178,90,.08); }
+  .card .tag { position:absolute; top:12px; right:14px; font-size:12px; font-weight:700; color:#1a1408; background:var(--gold); padding:1px 9px; border-radius:99px; }
+  .card .to { font-size:15px; color:var(--mute); }
+  .card .amt { font-size:34px; font-weight:700; line-height:1.15; margin:2px 0; word-break:break-all; }
+  .card .amt small { font-size:18px; font-weight:600; margin-left:4px; }
+  .gain { display:inline-block; font-weight:700; font-size:15px; padding:1px 10px; border-radius:99px; background:var(--panel2); }
+  .gain.pos { color:var(--good); } .gain.neg { color:var(--bad); } .gain.zero { color:var(--mute); }
+  .route { color:var(--mute); font-size:14px; margin-top:8px; }
+  .route b { color:var(--text); font-weight:600; }
+
+  .loop { margin:12px 2px 0; font-size:15px; color:var(--mute); }
+  .loop b.pos { color:var(--good); }
+
+  /* ส่วนพับ */
+  details { margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
+  summary { cursor:pointer; padding:14px 16px; font-weight:600; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"▾"; color:var(--mute); transition:transform .15s; }
+  details[open] summary::after { transform:rotate(180deg); }
+  summary .hint { font-weight:400; }
+  @media (max-width:480px) { summary .hint { display:none; } }
+  .body { padding:0 16px 16px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; }
+  @media (max-width:480px) { .grid { grid-template-columns:1fr; } }
+  .f label { display:block; color:var(--mute); font-size:14px; margin-bottom:3px; }
+  .f .in { display:flex; align-items:center; gap:8px; }
+  .f input { width:100%; min-width:0; font:inherit; font-size:18px; color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 11px; outline:none; }
+  .f input:focus { border-color:var(--gold); }
+  .f .u { color:var(--mute); white-space:nowrap; }
+  .sec { color:var(--gold2); font-weight:600; font-size:15px; margin:14px 0 8px; }
+  .sec:first-child { margin-top:2px; }
+  .hint { color:var(--mute); font-size:14px; }
   .status.ok { color:var(--good); } .status.err { color:var(--bad); }
-  .verdict { font-size:18px; font-weight:600; margin:0 0 6px; }
-  table { width:100%; border-collapse:collapse; margin-top:8px; }
-  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); font-size:15px; }
-  th { color:var(--mute); font-weight:500; font-size:13px; }
-  .pos { color:var(--good); } .neg { color:var(--bad); }
-  .best { background:rgba(214,168,74,.10); }
+  .priceline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:14px; color:var(--mute); font-size:14px; }
+  button.link { font:inherit; font-size:14px; background:transparent; color:var(--gold); border:1px solid var(--line); border-radius:8px; padding:3px 12px; cursor:pointer; }
+  footer { margin-top:26px; color:var(--mute); font-size:13px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>ExileTools <span id="envtag"></span></h1>
-  <p class="sub">แลก Currency ใน Path of Exile 2 · dv = Divine · ex = Exalted · c = Chaos</p>
+  <header><h1>ExileTools</h1><span id="envtag"></span></header>
 
-  <section class="card">
-    <h2>1. มีอะไรอยู่</h2>
-    <div class="row">
-      <label for="amount">จำนวนที่มี</label>
-      <input id="amount" type="number" min="0" step="any" value="1">
-      <select id="have"><option value="dv">dv</option><option value="ex">ex</option><option value="c">c</option></select>
+  <section class="have">
+    <label class="cap" for="amount">ฉันมี</label>
+    <div class="have-row">
+      <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1" aria-label="จำนวนที่มี">
+      <div class="seg" role="group" aria-label="สกุลที่มี">
+        <button type="button" data-cur="dv" class="cur-dv">dv</button>
+        <button type="button" data-cur="ex" class="cur-ex">ex</button>
+        <button type="button" data-cur="c" class="cur-c">c</button>
+      </div>
+      <input id="have" type="hidden" value="dv">
     </div>
   </section>
 
-  <section class="card">
-    <h2>2. ราคากลาง (ใช้เป็นมูลค่าอ้างอิง)</h2>
-    <div class="row">
-      <label for="league">ลีก</label>
-      <input id="league" type="text" value="Conquerors of Wraeclast" readonly>
-      <button id="fetch" type="button">โหลดราคาใหม่</button>
-      <span id="status" class="status hint"></span>
+  <section id="result" aria-live="polite"></section>
+
+  <div class="priceline">
+    <span id="status" class="status"></span>
+    <span id="midline"></span>
+    <button id="fetch" type="button" class="link">โหลดราคาใหม่</button>
+  </div>
+
+  <details id="adv">
+    <summary><span>ราคาในเกม และส่วนต่าง</span><span class="hint">ไม่กรอก = ใช้ราคากลาง</span></summary>
+    <div class="body">
+      <p class="hint" style="margin-top:0">กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน</p>
+      <div class="grid">
+        <div class="f"><label for="act-ex">1 dv =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any"><span class="u">ex</span></div></div>
+        <div class="f"><label for="act-c">1 dv =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any"><span class="u">c</span></div></div>
+        <div class="f"><label for="act-cex">1 c =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any"><span class="u">ex</span></div></div>
+        <div class="f"><label for="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
+      </div>
+      <div class="sec">ราคากลาง (มูลค่าอ้างอิง)</div>
+      <div class="grid">
+        <div class="f"><label for="mid-ex">1 dv =</label><div class="in"><input id="mid-ex" type="number" inputmode="decimal" min="0" step="any" value="300"><span class="u">ex</span></div></div>
+        <div class="f"><label for="mid-c">1 dv =</label><div class="in"><input id="mid-c" type="number" inputmode="decimal" min="0" step="any" value="21.35"><span class="u">c</span></div></div>
+        <div class="f"><label for="league">ลีก</label><div class="in"><input id="league" type="text" value="Conquerors of Wraeclast" readonly></div></div>
+      </div>
+      <p class="hint">ราคากลางอัปเดตอัตโนมัติทุก ~15 นาที · โหลดไม่ได้ก็กรอกเองได้</p>
     </div>
-    <div class="row"><label for="mid-ex">1 dv =</label><input id="mid-ex" type="number" min="0" step="any" value="300"> ex</div>
-    <div class="row"><label for="mid-c">1 dv =</label><input id="mid-c" type="number" min="0" step="any" value="21.35"> c</div>
-    <div class="hint">ค่าเริ่มต้นเป็นตัวอย่างวันที่ 19 ธ.ค. 2026 · ราคากลางอัปเดตอัตโนมัติทุก ~15 นาที · โหลดไม่ได้ก็กรอกเองได้</div>
-  </section>
+  </details>
 
-  <section class="card">
-    <h2>3. ราคาจริงบนหน้า Exchange ในเกม</h2>
-    <div class="hint">กรอกเฉพาะคู่ที่ราคาในเกมต่างจากราคากลาง · เว้นว่าง = ใช้ราคากลาง · กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน</div>
-    <div class="row"><label for="act-ex">1 dv =</label><input id="act-ex" type="number" min="0" step="any"> ex</div>
-    <div class="row"><label for="act-c">1 dv =</label><input id="act-c" type="number" min="0" step="any"> c</div>
-    <div class="row"><label for="act-cex">1 c =</label><input id="act-cex" type="number" min="0" step="any"> ex</div>
-    <div class="row"><label for="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><input id="fee" type="number" min="0" max="50" step="any" value="0"> %</div>
-  </section>
-
-  <section class="card" id="result" aria-live="polite"></section>
-  <p class="hint">ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games.</p>
-  <p class="hint" id="ver"></p>
+  <footer>
+    <p>ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games.</p>
+    <p id="ver"></p>
+  </footer>
 </main>
 
 <script>
@@ -78,16 +137,12 @@ if (/\/dev\/?$/.test(location.pathname)) { $("envtag").textContent = "DEV"; docu
 { const v = "__VERSION__"; if (/^\d/.test(v)) $("ver").textContent = "v" + v; }
 const num = id => { const v = parseFloat($(id).value); return Number.isFinite(v) && v > 0 ? v : null; };
 
-// ===== คำนวณ (แยกเป็นฟังก์ชันล้วน ทดสอบได้) =====
+// ===== คำนวณ (ฟังก์ชันล้วน) =====
 function compute({ amount, have, midEx, midC, actEx, actC, actCex, fee }) {
   const a = actEx ?? midEx, b = actC ?? midC;
-  const cex = actCex ?? (a / b);           // ไม่กรอก 1 c = ? ex → ใช้ค่าที่สอดคล้องกับอีกสองคู่
-  const R = {                               // อัตราแลก 1 หน่วยต้นทาง → ปลายทาง (ราคาจริง)
-    dv: { ex: a, c: b },
-    ex: { dv: 1 / a, c: 1 / cex },
-    c:  { dv: 1 / b, ex: cex },
-  };
-  const V = { dv: 1, ex: 1 / midEx, c: 1 / midC };   // มูลค่าอ้างอิงเป็น dv
+  const cex = actCex ?? (a / b);
+  const R = { dv: { ex: a, c: b }, ex: { dv: 1 / a, c: 1 / cex }, c: { dv: 1 / b, ex: cex } };
+  const V = { dv: 1, ex: 1 / midEx, c: 1 / midC };
   const keep = 1 - fee / 100;
   const others = NAMES.filter(n => n !== have);
   const targets = others.map(t => {
@@ -98,12 +153,8 @@ function compute({ amount, have, midEx, midC, actEx, actC, actCex, fee }) {
     const got = useVia ? via : direct;
     return { t, m, direct, via, useVia, got, gain: got * V[t] / (amount * V[have]) - 1 };
   }).sort((x, y) => y.gain - x.gain);
-  // วนครบรอบ have → m → t → have (สองทิศทาง เลือกทิศที่ดีกว่า)
   const [p, q] = others;
-  const loop = dir => {
-    const [x, y] = dir ? [p, q] : [q, p];
-    return R[have][x] * R[x][y] * R[y][have] * keep ** 3 - 1;
-  };
+  const loop = dir => { const [x, y] = dir ? [p, q] : [q, p]; return R[have][x] * R[x][y] * R[y][have] * keep ** 3 - 1; };
   const l1 = loop(true), l2 = loop(false);
   const cycle = l1 >= l2 ? { path: [have, p, q, have], gain: l1 } : { path: [have, q, p, have], gain: l2 };
   return { targets, cycle };
@@ -112,59 +163,63 @@ function compute({ amount, have, midEx, midC, actEx, actC, actCex, fee }) {
 // ===== แสดงผล =====
 const fmt = n => n >= 100 ? n.toLocaleString("en-US", { maximumFractionDigits: 2 }) : n.toLocaleString("en-US", { maximumFractionDigits: 4 });
 const pct = g => (g >= 0 ? "+" : "") + (g * 100).toFixed(2) + "%";
-const cls = g => g > 0.00005 ? "pos" : g < -0.00005 ? "neg" : "";
+const gcls = g => g > 0.00005 ? "pos" : g < -0.00005 ? "neg" : "zero";
+const cur = n => `<span class="cur-${n}">${n}</span>`;
 
 function render() {
   const out = $("result");
-  const amount = num("amount"), midEx = num("mid-ex"), midC = num("mid-c");
-  if (!amount || !midEx || !midC) { out.innerHTML = "<h2>ผลลัพธ์</h2><p class='hint'>กรอกจำนวนที่มี และราคากลางให้ครบก่อนค่ะ</p>"; return; }
   const have = $("have").value;
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
+  const amount = num("amount"), midEx = num("mid-ex"), midC = num("mid-c");
+  $("midline").innerHTML = midEx && midC ? `ราคากลาง: 1 ${cur("dv")} = <span class="num">${fmt(midEx)}</span> ${cur("ex")} = <span class="num">${fmt(midC)}</span> ${cur("c")}` : "";
+  if (!amount || !midEx || !midC) { out.innerHTML = `<div class="reco"><div class="sub">กรอกจำนวนที่มี และราคากลางให้ครบก่อนค่ะ</div></div>`; return; }
   const fee = Math.max(0, parseFloat($("fee").value) || 0);
   const r = compute({ amount, have, midEx, midC, actEx: num("act-ex"), actC: num("act-c"), actCex: num("act-cex"), fee });
-  const best = r.targets[0], second = r.targets[1];
-  const route = x => x.useVia ? `${have} → ${x.m} → ${x.t}` : `${have} → ${x.t}`;
-  let verdict;
-  if (Math.abs(best.gain - second.gain) < 0.0005) verdict = `แลกเป็น ${best.t} หรือ ${second.t} ได้มูลค่าใกล้เคียงกัน`;
-  else verdict = `แลกเป็น ${best.t} ดีกว่า · ได้ ${fmt(best.got)} ${best.t} (${route(best)}) · มูลค่า ${pct(best.gain)} เทียบราคากลาง`;
-  const rows = r.targets.map((x, i) => `<tr class="${i === 0 ? "best" : ""}">
-      <td>${x.t}</td><td>${fmt(x.got)}</td><td>${route(x)}</td>
-      <td class="${cls(x.gain)}">${pct(x.gain)}</td>
-      <td class="hint">ตรง ${fmt(x.direct)} · ผ่าน ${x.m} ${fmt(x.via)}</td></tr>`).join("");
+  const [best, second] = r.targets;
+  const route = x => (x.useVia ? [have, x.m, x.t] : [have, x.t]).map(cur).join(" → ");
+  const tie = Math.abs(best.gain - second.gain) < 0.0005;
+  const reco = tie
+    ? `<div class="big">แลกเป็น ${cur(best.t)} หรือ ${cur(second.t)} ได้เท่ากัน</div><div class="sub">มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้</div>`
+    : `<div class="big">แนะนำ: แลกเป็น ${cur(best.t)} ★</div><div class="sub">ได้ <span class="num">${fmt(best.got)}</span> ${best.t} · มูลค่า ${pct(best.gain)} เทียบราคากลาง${best.useVia ? ` · ผ่าน ${best.m} ได้มากกว่าแลกตรง` : ""}</div>`;
+  const cards = r.targets.map((x, i) => `
+    <div class="card ${i === 0 && !tie ? "best" : ""}">
+      ${i === 0 && !tie ? '<span class="tag">ดีที่สุด</span>' : ""}
+      <div class="to">แลกเป็น ${cur(x.t)}</div>
+      <div class="amt num cur-${x.t}">${fmt(x.got)}<small>${x.t}</small></div>
+      <span class="gain ${gcls(x.gain)}">${pct(x.gain)}</span>
+      <div class="route">${route(x)}<br>ตรง <b class="num">${fmt(x.direct)}</b> · ผ่าน ${x.m} <b class="num">${fmt(x.via)}</b></div>
+    </div>`).join("");
   const cy = r.cycle;
-  const cyText = cy.gain > 0.00005
-    ? `วนแลก ${cy.path.join(" → ")} แล้วได้กลับมา <b class="pos">${pct(cy.gain)}</b> ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)`
-    : `วนแลกครบรอบไม่มีกำไร (ดีสุด ${pct(cy.gain)}) · ราคาสามคู่สอดคล้องกัน หรือส่วนต่างกินหมด`;
-  out.innerHTML = `<h2>ผลลัพธ์ · มี ${fmt(amount)} ${have}</h2>
-    <p class="verdict">${verdict}</p>
-    <table><thead><tr><th>แลกเป็น</th><th>ได้</th><th>เส้นทางที่ดีสุด</th><th>มูลค่าเทียบกลาง</th><th>รายละเอียด</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="hint">มูลค่าเทียบกลาง = มูลค่าของที่ได้ ÷ มูลค่าที่ให้ไป ตามราคากลางข้อ 2 · ติดลบ = เสียให้ส่วนต่างหรือราคาจริงแย่กว่ากลาง</p>
-    <p>${cyText}</p>`;
+  const loop = cy.gain > 0.00005
+    ? `วนแลก ${cy.path.map(cur).join(" → ")} ได้กลับมา <b class="pos">${pct(cy.gain)}</b> ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)`
+    : `วนแลกครบรอบไม่มีกำไร (ดีสุด ${pct(cy.gain)})`;
+  out.innerHTML = `<div class="reco">${reco}</div><div class="cards">${cards}</div><div class="loop">${loop}</div>`;
 }
 
 // ===== โหลดราคา (rates.json ที่ GitHub Actions อัปเดต) =====
 async function fetchRates() {
   const st = $("status");
-  st.className = "status hint"; st.textContent = "กำลังโหลดราคา...";
+  st.className = "status"; st.textContent = "กำลังโหลดราคา...";
   try {
     const res = await fetch("rates.json?" + Date.now());
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
     $("mid-ex").value = d.dv_ex; $("mid-c").value = d.dv_c; $("league").value = d.league;
     const mins = Math.max(0, Math.round((Date.now() - new Date(d.updated)) / 60000));
-    st.className = "status ok"; st.textContent = "ราคาจาก poe.ninja เมื่อ " + (mins < 90 ? mins + " นาทีที่แล้ว" : new Date(d.updated).toLocaleString("th-TH"));
+    st.className = "status ok"; st.textContent = "poe.ninja · " + (mins < 90 ? mins + " นาทีที่แล้ว" : new Date(d.updated).toLocaleString("th-TH"));
     render();
   } catch (e) {
     st.className = "status err";
-    st.textContent = "โหลดราคาไม่ได้ (" + e.message + ") · กรอกราคาเองได้เลย";
+    st.textContent = "โหลดราคาไม่ได้ (" + e.message + ") · กรอกราคาเองได้";
   }
 }
 
 const SAVED = ["amount", "have", "league", "mid-ex", "mid-c", "act-ex", "act-c", "act-cex", "fee"];
 try { const s = JSON.parse(localStorage.getItem("exiletools") || "{}"); SAVED.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); } catch (e) {}
-document.querySelectorAll("input,select").forEach(el => el.addEventListener("input", () => {
-  try { localStorage.setItem("exiletools", JSON.stringify(Object.fromEntries(SAVED.map(i => [i, $(i).value])))); } catch (e) {}
-  render();
-}));
+if (["act-ex", "act-c", "act-cex"].some(i => $(i).value) || parseFloat($("fee").value) > 0) $("adv").open = true;
+const save = () => { try { localStorage.setItem("exiletools", JSON.stringify(Object.fromEntries(SAVED.map(i => [i, $(i).value])))); } catch (e) {} };
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => { save(); render(); }));
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { $("have").value = b.dataset.cur; save(); render(); }));
 $("fetch").addEventListener("click", fetchRates);
 render();
 fetchRates();

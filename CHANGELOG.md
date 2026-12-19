@@ -11,4 +11,5 @@ First pre-release, for the owner to test alone.
 - Currency swap calculator for Divine (dv), Exalted (ex) and Chaos (c): enter what you hold and it shows which swap gives the most, either directly or through the third currency, with the value change against the reference price.
 - Shows whether swapping in a loop (for example dv → c → ex → dv) makes a profit, when the in-game prices disagree with each other.
 - Reference prices load automatically from poe.ninja about every 15 minutes. In-game exchange prices and the per-swap spread (%) can be entered by hand.
+- New single-screen layout (calculator style): amount and currency at the top, a clear recommendation with result cards right below, in-game prices and spread tucked in a collapsible section. Works on phones.
 - Production at `/` and a separate dev copy at `/dev/` marked with a DEV badge.
