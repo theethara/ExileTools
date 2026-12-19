@@ -13,4 +13,5 @@ First pre-release, for the owner to test alone.
 - Reference prices load automatically from poe.ninja about every 15 minutes. In-game exchange prices and the per-swap spread (%) can be entered by hand.
 - New single-screen layout (calculator style): amount and currency at the top, a clear recommendation with result cards right below, in-game prices and spread tucked in a collapsible section. Works on phones. Currencies are written with full names (Divine, Exalted, Chaos). Currency icons and a decorative background (icons are embedded in the page).
 - Thai (default) and English, with a language switch at the top right; the choice is remembered.
+- Footer at the bottom of the page with the disclaimer, credits, version and links.
 - Production at `/` and a separate dev copy at `/dev/` marked with a DEV badge.
