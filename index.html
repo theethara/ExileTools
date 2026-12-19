@@ -20,9 +20,6 @@
          font:17px/1.5 "Segoe UI",Tahoma,"Noto Sans Thai",sans-serif; -webkit-font-smoothing:antialiased; }
   main { max-width:600px; margin:0 auto; padding:22px 16px 40px; }
   header { display:flex; align-items:center; flex-wrap:wrap; gap:10px 12px; margin-bottom:10px; }
-  header .leaguebar { margin:0 0 0 auto; flex:0 1 340px; }
-  header #lang { margin-left:0; }
-  @media (max-width:640px) { header .leaguebar { order:3; flex:1 1 100%; margin:0; } header #lang { margin-left:auto; } }
   .orn { height:1px; margin:6px 0 18px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:.65; position:relative; }
   .orn::after { content:"◆"; position:absolute; left:50%; top:-9px; transform:translateX(-50%); color:var(--gold); font-size:11px; background:#0f0c09; padding:0 8px; }
   .ic { height:1.25em; width:1.25em; object-fit:contain; vertical-align:-.28em; margin-right:.2em; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
@@ -61,7 +58,7 @@
   @media (max-width:480px) { .cards { grid-template-columns:1fr; } }
   .card { background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-radius:16px; padding:14px 16px; position:relative; }
   .card.best { border-color:var(--gold); box-shadow:0 0 0 1px rgba(217,178,90,.35), 0 8px 24px rgba(217,178,90,.08); }
-  .card .tag { position:absolute; top:12px; right:14px; font-size:12px; font-weight:700; color:#1a1408; background:var(--gold); padding:1px 9px; border-radius:99px; }
+  .card .tag { position:absolute; top:-10px; right:14px; font-size:12px; font-weight:700; color:#1a1408; background:var(--gold); padding:1px 9px; border-radius:99px; }
   .card .to { font-size:15px; color:var(--mute); }
   .card .amt { font-size:28px; font-weight:700; line-height:1.15; margin:2px 0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:7px; overflow-wrap:anywhere; }
   .card .amt small { font-size:15px; font-weight:600; white-space:nowrap; }
@@ -92,17 +89,19 @@
   .sec { color:var(--gold2); font-weight:600; font-size:15px; margin:14px 0 8px; }
   .sec:first-child { margin-top:2px; }
   .hint { color:var(--mute); font-size:14px; }
-  .status.ok { color:var(--good); } .status.err { color:var(--bad); } .status.warn { color:#e0b24a; }
-  #nlink { color:var(--gold); text-decoration:none; } #nlink:hover { text-decoration:underline; }
+  .status { color:var(--mute); }
   .panel { background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-radius:18px; padding:0 18px 18px; margin-bottom:6px; }   /* the big outer card (the small result cards are .card) */
   .card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px; margin:0 -18px 18px; padding:12px 18px; border-bottom:1px solid var(--line); background:rgba(214,170,80,.06); border-radius:18px 18px 0 0; }
   .card-title { margin:0; font-size:16px; font-weight:700; letter-spacing:.4px; color:var(--gold2); }
   .card-head .priceline { margin:0; font-size:13px; gap:2px 12px; }
+  .rates { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+  .rates .cap { margin:0 0 4px; font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--gold2); }
+  .rates .hint { margin:0 0 12px; }
   .panel .have { background:none; border:0; padding:0; border-radius:0; }
   .panel #amount { font-size:30px; }
   .layout { display:flex; flex-direction:column; }
   .col-in, .col-out { display:contents; }           /* narrow screens: one column, order below */
-  .have { order:1; } .col-out > #result { order:2; } #adv { order:3; }
+  .have { order:1; } .rates { order:2; } .col-out > #result { order:3; }
   @media (min-width:900px) {
     main, footer { max-width:1080px; }
     .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 24px; align-items:stretch; }
@@ -113,12 +112,6 @@
   .priceline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:14px; color:var(--mute); font-size:14px; }
   body { display:flex; flex-direction:column; min-height:100vh; }
   main { flex:1 0 auto; width:100%; }
-  .leaguebar { display:flex; align-items:center; gap:12px; background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:16px; padding:4px 12px; margin-bottom:0; }
-  .leaguebar label { color:var(--gold2); font-weight:700; font-size:15px; white-space:nowrap; }
-  .leaguebar select { flex:1 1 0; min-width:0; width:100%; text-overflow:ellipsis; font:inherit; font-size:15px; font-weight:600; color:var(--text); background:transparent; border:0; outline:none; cursor:pointer; padding:6px 0; }
-  .leaguebar select option { background:#1a1713; color:var(--text); }
-  .leaguebar:focus-within { border-color:var(--gold); }
-  @media (max-width:380px) { .leaguebar { gap:8px; padding:8px 10px; } .leaguebar select { font-size:15px; } }
   footer { width:100%; max-width:600px; margin:0 auto; padding:0 16px 26px; text-align:center; color:var(--mute); font-size:12.5px; line-height:1.65; }
   footer .orn { margin:30px 0 16px; }
   footer p { margin:0 0 6px; }
@@ -134,10 +127,6 @@
 <body>
 <main>
   <header><h1>ExileTools</h1><span id="envtag"></span>
-  <section class="leaguebar">
-      <label for="league" data-i18n="league">ลีก</label>
-      <select id="league" aria-label="League"></select>
-    </section>
     <div class="seg" id="lang" role="group" aria-label="Language"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div>
   </header>
   <div class="orn"></div>
@@ -145,10 +134,7 @@
   <section class="panel">
   <div class="card-head">
     <h2 class="card-title" data-i18n="cardTitle">เช็กอัตราแลกเปลี่ยน Currency</h2>
-    <div class="priceline">
-      <span id="status" class="status"></span>
-      <a id="nlink" target="_blank" rel="noopener" data-i18n="ninja">เปิดดูบน poe.ninja ↗</a>
-    </div>
+    <div class="priceline"><span id="status" class="status"></span></div>
   </div>
   <div class="layout">
   <div class="col-in">
@@ -166,24 +152,16 @@
     </div>
   </section>
 
-  <details id="adv" class="in-adv">
-    <summary><span data-i18n="advTitle">ราคาในเกม และส่วนต่าง</span><span class="hint" data-i18n="advSub">ไม่กรอก = ใช้ราคากลาง</span></summary>
-    <div class="body">
-      <p class="hint" style="margin-top:0" data-i18n="advHint">กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน</p>
-      <div class="grid">
-        <div class="f"><label for="act-ex">1 Divine =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any"><span class="u">Exalted</span></div></div>
-        <div class="f"><label for="act-c">1 Divine =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any"><span class="u">Chaos</span></div></div>
-        <div class="f"><label for="act-cex">1 Chaos =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any"><span class="u">Exalted</span></div></div>
-        <div class="f"><label for="fee" data-i18n="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
-      </div>
-      <div class="sec" data-i18n="refTitle">ราคากลาง (มูลค่าอ้างอิง)</div>
-      <div class="grid">
-        <div class="f"><label for="mid-ex">1 Divine =</label><div class="in"><input id="mid-ex" type="number" inputmode="decimal" min="0" step="any" value="300"><span class="u">Exalted</span></div></div>
-        <div class="f"><label for="mid-c">1 Divine =</label><div class="in"><input id="mid-c" type="number" inputmode="decimal" min="0" step="any" value="21.35"><span class="u">Chaos</span></div></div>
-      </div>
-      <p class="hint" data-i18n="refNote">ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้</p>
+  <section class="rates">
+    <h3 class="cap" data-i18n="ratesTitle">ราคาแลกในเกม</h3>
+    <p class="hint" data-i18n="ratesHint">กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก</p>
+    <div class="grid">
+      <div class="f"><label for="act-ex">1 Divine =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any" placeholder="300"><span class="u">Exalted</span></div></div>
+      <div class="f"><label for="act-c">1 Divine =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any" placeholder="21"><span class="u">Chaos</span></div></div>
+      <div class="f"><label for="act-cex">1 Chaos =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" data-i18n-ph="cexPh"><span class="u">Exalted</span></div></div>
+      <div class="f"><label for="fee" data-i18n="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
     </div>
-  </details>
+  </section>
   </div>
   <div class="col-out">
   <section id="result" aria-live="polite"></section>
@@ -197,7 +175,6 @@
   <div class="orn"></div>
   <p class="brand">ExileTools <span id="ver"></span></p>
   <p>ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games. Path of Exile and its artwork are the property of Grinding Gear Games.</p>
-  <p>Prices from poe.ninja.</p>
   <p class="links"><a href="https://github.com/theethara/ExileTools" target="_blank" rel="noopener">GitHub</a><span>·</span><a id="changelog" href="https://github.com/theethara/ExileTools/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a></p>
 </footer>
 
@@ -205,41 +182,37 @@
 const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
-    cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", advTitle: "ราคาในเกม และส่วนต่าง", advSub: "ไม่กรอก = ใช้ราคากลาง",
-    advHint: "กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน",
-    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", refTitle: "ราคากลาง (มูลค่าอ้างอิง)", league: "ลีก",
-    refNote: "ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้",
-    fill: "กรอกจำนวนที่มี และราคากลางให้ครบก่อน", mid: "ราคากลาง:",
+    cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
+    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", cexPh: "คำนวณให้",
+    fill: "กรอกจำนวนที่มี และราคา 1 Divine เป็น Exalted กับ Chaos ให้ครบก่อน",
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
-    bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคากลาง", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
+    bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคาที่กรอก", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
     swapTo: "แลกเป็น", bestTag: "ดีที่สุด", direct: "ตรง", via: "ผ่าน",
     loopWin: "วนแลก {p} ได้กลับมา {g} ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)",
-    ninja: "เปิดดูบน poe.ninja ↗", stLoading: "กำลังโหลดราคา...", stAt: "ดึงราคาจาก poe.ninja ล่าสุด {d}", today: "วันนี้", stErr: "โหลดราคาไม่ได้ ({e}) · กรอกราคาเองได้",
+    stAt: "กรอกราคาไว้เมื่อ {d}", stNone: "ยังไม่มีเวลาที่กรอกราคา", today: "วันนี้",
   },
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
-    cardTitle: "Currency Ratio Check", advTitle: "In-game prices & spread", advSub: "Leave blank = use reference price",
-    advHint: "Fill in only the pairs where the in-game Exchange price differs from the reference price. Profit comes from pairs whose prices disagree.",
-    fee: "Spread per swap", refTitle: "Reference price", league: "League",
-    refNote: "Reference prices update automatically about every 30 minutes. If loading fails, enter them by hand.",
-    fill: "Enter the amount you have and the reference prices first.", mid: "Reference:",
+    cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
+    fee: "Spread per swap", cexPh: "auto",
+    fill: "Enter the amount you have and the price of 1 Divine in Exalted and Chaos first.",
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
-    bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs reference", bestVia: " · via {m} beats a direct swap",
+    bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs your prices", bestVia: " · via {m} beats a direct swap",
     swapTo: "Swap to", bestTag: "Best", direct: "Direct", via: "via",
     loopWin: "Looping {p} returns {g} per round (in-game prices disagree)",
-    ninja: "View on poe.ninja ↗", stLoading: "Loading prices...", stAt: "Prices from poe.ninja, last fetched {d}", today: "today", stErr: "Could not load prices ({e}) · enter them by hand",
+    stAt: "Prices entered {d}", stNone: "No entry time yet", today: "today",
   },
 };
 let LANG = "th";
 try { const l = localStorage.getItem("exiletools-lang"); if (l === "th" || l === "en") LANG = l; } catch (e) {}
 const t = (k, v = {}) => (I18N[LANG][k] ?? I18N.th[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
-let statusState = null;
-function setStatus(cls, key, vars) { statusState = { cls, key, vars }; paintStatus(); }
-function paintStatus() { const st = $("status"); if (!statusState) { st.textContent = ""; return; } st.className = "status " + statusState.cls; const v = typeof statusState.vars === "function" ? statusState.vars() : statusState.vars; st.textContent = t(statusState.key, v); }
+let ratesAt = null;   // when the user last typed a price (ISO), saved with the values
+function paintStatus() { $("status").textContent = ratesAt ? t("stAt", { d: fmtAt(ratesAt) }) : t("stNone"); }
 function applyLang() {
   document.documentElement.lang = LANG;
   document.title = (IS_DEV ? "[DEV] " : "") + t("title");
   document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(e => e.setAttribute("placeholder", t(e.dataset.i18nPh)));
   document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
   document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
   paintStatus(); render();
@@ -285,21 +258,14 @@ const curp = n => `<span class="cur-${n}">${FULL[n]}</span>`;
 const cur = n => `<span class="cur-${n}"><img class="ic" src="${ICON[n]}" alt="">${FULL[n]}</span>`;
 document.querySelectorAll("#curseg button").forEach(b => { b.innerHTML = `<img class="ic" src="${ICON[b.dataset.cur]}" alt="">${FULL[b.dataset.cur]}`; });
 
-function ninjaLink() {
-  const id = $("league").value, a = $("nlink");
-  a.hidden = !id;
-  const hc = /^HC /.test(id), slug = id.replace(/^HC /, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  a.href = "https://poe.ninja/poe2/economy/" + slug + (hc ? "hc" : "") + "/currency";   // "HC Conquerors of Wraeclast" -> conquerorsofwraeclasthc
-}
 function render() {
-  ninjaLink();
   const out = $("result");
   const have = $("have").value;
   document.querySelectorAll("#curseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
-  const amount = num("amount"), midEx = num("mid-ex"), midC = num("mid-c");
-  if (!amount || !midEx || !midC) { out.innerHTML = `<div class="reco"><div class="sub">${t("fill")}</div></div>`; return; }
+  const amount = num("amount"), actEx = num("act-ex"), actC = num("act-c");
+  if (!amount || !actEx || !actC) { out.innerHTML = `<div class="reco"><div class="sub">${t("fill")}</div></div>`; return; }
   const fee = Math.max(0, parseFloat($("fee").value) || 0);
-  const r = compute({ amount, have, midEx, midC, actEx: num("act-ex"), actC: num("act-c"), actCex: num("act-cex"), fee });
+  const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex: num("act-cex"), fee });
   const [best, second] = r.targets;
   const route = x => (x.useVia ? [have, x.m, x.t] : [have, x.t]).map(cur).join(" → ");
   const tie = Math.abs(best.gain - second.gain) < 0.0005;
@@ -321,56 +287,26 @@ function render() {
   out.innerHTML = `<div class="reco">${reco}</div><div class="cards">${cards}</div>${loop}`;
 }
 
-// ===== โหลดราคา (rates.json ที่ GitHub Actions อัปเดต) =====
-let DATA = [];
-const leagueLabel = l => l.name.replace(/^HC /, "") + " · " + (l.kind === "hardcore" ? "Hardcore" : "Softcore");
-function fillLeagues() {
-  const sel = $("league");
-  sel.innerHTML = DATA.map(l => `<option value="${l.id}">${leagueLabel(l)}</option>`).join("");
-  let want = sel.value || null; if (!want) { try { want = localStorage.getItem("exiletools-league"); } catch (e) {} }
-  sel.value = DATA.some(l => l.id === want) ? want : DATA[0].id;
-}
-let midEdited = false;
-function applyLeague(force) {
-  if (midEdited && !force) return;
-  const l = DATA.find(x => x.id === $("league").value) || DATA[0];
-  $("mid-ex").value = l.dv_ex; $("mid-c").value = l.dv_c;
-}
-
 const fmtAt = iso => {
   const d = new Date(iso), loc = LANG === "th" ? "th-TH" : "en-US";
   const time = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", hour12: false }) + (LANG === "th" ? " น." : "");
   return d.toDateString() === new Date().toDateString() ? t("today") + " " + time : d.toLocaleDateString(loc, { day: "numeric", month: "short" }) + " " + time;
 };
-async function fetchRates() {
-  if (!DATA.length) setStatus("", "stLoading");
-  try {
-    const res = await fetch("rates.json?" + Date.now());
-    if (!res.ok) throw new Error(res.status);
-    const d = await res.json();
-    DATA = d.leagues || [{ id: d.league, name: d.league, kind: "softcore", dv_ex: d.dv_ex, dv_c: d.dv_c }];   // รูปแบบเก่า = ลีกเดียว
-    fillLeagues(); applyLeague();
-    const stale = Date.now() - new Date(d.updated) > 120 * 60000;   // เกิน 2 ชั่วโมง = เตือน
-    setStatus(stale ? "warn" : "ok", "stAt", () => ({ d: fmtAt(d.updated) }));
-    render();
-  } catch (e) {
-    if (!DATA.length) setStatus("err", "stErr", { e: e.message });   // มีราคาเดิมอยู่แล้ว = คงไว้ ไม่ทับด้วย error
-  }
-}
-
-const SAVED = ["amount", "have", "mid-ex", "mid-c", "act-ex", "act-c", "act-cex", "fee"];
-try { const s = JSON.parse(localStorage.getItem("exiletools") || "{}"); SAVED.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); } catch (e) {}
-if (["act-ex", "act-c", "act-cex"].some(i => $(i).value) || parseFloat($("fee").value) > 0) $("adv").open = true;
-const save = () => { try { localStorage.setItem("exiletools", JSON.stringify(Object.fromEntries(SAVED.map(i => [i, $(i).value])))); } catch (e) {} };
-document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => { save(); render(); }));
-["mid-ex", "mid-c"].forEach(id => $(id).addEventListener("input", () => { midEdited = true; }));
+const SAVED = ["amount", "have", "act-ex", "act-c", "act-cex", "fee"];
+const RATE_IDS = ["act-ex", "act-c", "act-cex"];
+try {
+  const sv = JSON.parse(localStorage.getItem("exiletools") || "{}");
+  SAVED.forEach(i => { if (sv[i] != null) $(i).value = sv[i]; });
+  if (sv.ratesAt) ratesAt = sv.ratesAt;
+} catch (e) {}
+const save = () => { try { localStorage.setItem("exiletools", JSON.stringify({ ...Object.fromEntries(SAVED.map(i => [i, $(i).value])), ratesAt })); } catch (e) {} };
+document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => {
+  if (RATE_IDS.includes(el.id)) { ratesAt = RATE_IDS.some(i => $(i).value) ? new Date().toISOString() : null; paintStatus(); }   // remember when the prices were typed
+  save(); render();
+}));
 document.querySelectorAll("#curseg button").forEach(b => b.addEventListener("click", () => { $("have").value = b.dataset.cur; save(); render(); }));
-$("league").addEventListener("change", () => { try { localStorage.setItem("exiletools-league", $("league").value); } catch (e) {} midEdited = false; applyLeague(true); render(); });
 document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => { LANG = b.dataset.lang; try { localStorage.setItem("exiletools-lang", LANG); } catch (e) {} applyLang(); }));
 applyLang();
-fetchRates();
-setInterval(fetchRates, 10 * 60 * 1000);                       // เปิดค้างไว้ก็ได้ราคาใหม่เอง
-document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchRates(); });
 </script>
 </body>
 </html>
