@@ -112,6 +112,12 @@
     .have .have-row { padding-left:12px; gap:4px; } .have #amount { font-size:26px; }
     .have #curseg button { font-size:13px; padding:10px 6px; }
   }
+  /* no native spinner arrows: custom - / + buttons instead */
+  input[type=number] { -moz-appearance:textfield; appearance:textfield; }
+  input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+  .stepper { display:flex; gap:4px; flex:none; margin-left:2px; }
+  .stepper button { width:32px; height:32px; border:1px solid var(--line); border-radius:9px; background:rgba(214,170,80,.08); color:var(--gold2); font:inherit; font-size:20px; font-weight:600; line-height:1; cursor:pointer; padding:0; }
+  .stepper button:hover { background:rgba(214,170,80,.2); } .stepper button:active { transform:scale(.94); }
   p.opt { margin:2px 0 0; color:var(--mute); font-size:13px; }
   details.more { margin-top:14px; background:none; border:0; border-radius:0; }
   details.more summary { padding:6px 0; font-weight:500; font-size:14px; color:var(--mute); justify-content:flex-start; }
@@ -351,6 +357,19 @@ try {
 } catch (e) {}
 if (parseFloat($("fee").value) > 0) document.querySelector("details.more").open = true;
 document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("focus", () => el.select()));
+const STEPS = { "act-c": 0.1, "act-ex": 1, "act-cex": 0.1, "fee": 0.1 };   // size of one - / + click
+Object.entries(STEPS).forEach(([id, step]) => {
+  const box = $(id).closest(".in"), wrap = document.createElement("span");
+  wrap.className = "stepper";
+  wrap.innerHTML = '<button type="button" aria-label="-">&minus;</button><button type="button" aria-label="+">+</button>';
+  [-1, 1].forEach((dir, i) => wrap.children[i].addEventListener("click", () => {
+    const cur = parseFloat($(id).value) || 0;
+    $(id).value = String(Math.max(0, Math.round((cur + dir * step) * 1e4) / 1e4));
+    $(id).dispatchEvent(new Event("input"));
+  }));
+  box.appendChild(wrap);
+});
+document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("wheel", () => el.blur(), { passive: true }));   // scrolling the page must not change a value
 const save = () => { try { localStorage.setItem("exiletools", JSON.stringify({ ...Object.fromEntries(SAVED.map(i => [i, $(i).value])), ratesAt })); } catch (e) {} };
 document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => {
   if (RATE_IDS.includes(el.id)) { ratesAt = RATE_IDS.some(i => $(i).value) ? new Date().toISOString() : null; paintStatus(); }   // remember when the prices were typed
