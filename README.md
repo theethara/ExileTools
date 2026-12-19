@@ -7,6 +7,8 @@ Currency swap calculator for Path of Exile 2 (Divine / Exalted / Chaos): enter w
 
 ExileTools is a fan-made tool. It is not affiliated with or endorsed by Grinding Gear Games. Path of Exile is a trademark of Grinding Gear Games.
 
+Currency icons are property of Grinding Gear Games (taken from poe.ninja) and are embedded in `index.html`. If Grinding Gear Games asks for them to be removed, they will be.
+
 ## Branches
 
 | branch | purpose | URL |
