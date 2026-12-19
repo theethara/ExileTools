@@ -89,12 +89,37 @@
   .sec { color:var(--gold2); font-weight:600; font-size:15px; margin:14px 0 8px; }
   .sec:first-child { margin-top:2px; }
   .hint { color:var(--mute); font-size:14px; }
-  .status { color:var(--mute); }
+  .status { color:var(--mute); } .status.warn { color:#e0b24a; }
   .panel { background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-radius:18px; padding:0 18px 18px; margin-bottom:6px; }   /* the big outer card (the small result cards are .card) */
   .card-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 16px; margin:0 -18px 18px; padding:12px 18px; border-bottom:1px solid var(--line); background:rgba(214,170,80,.06); border-radius:18px 18px 0 0; }
   .card-title { margin:0; font-size:16px; font-weight:700; letter-spacing:.4px; color:var(--gold2); }
   .card-head .priceline { margin:0; font-size:13px; gap:2px 12px; }
-  .rates { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+  .step { display:inline-grid; place-items:center; width:20px; height:20px; margin-right:8px; border-radius:50%; background:var(--gold); color:#1a1408; font-size:12px; font-weight:800; vertical-align:1px; }
+  .rate { display:grid; grid-template-columns:104px 14px minmax(0,1fr); align-items:center; gap:8px; margin-bottom:10px; }
+  .rate .lhs { display:flex; align-items:center; gap:7px; font-weight:600; white-space:nowrap; }
+  .rate .ic, .rate .u .ic { height:22px; width:22px; object-fit:contain; flex:none; }
+  .rate .eq { color:var(--mute); text-align:center; }
+  .rate .in { display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:0 12px; min-height:48px; }
+  .rate .in:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(217,178,90,.15); }
+  .rate input { flex:1 1 auto; min-width:0; width:100%; font:inherit; font-size:20px; font-weight:600; color:var(--text); background:transparent; border:0; outline:none; padding:10px 0; }
+  .rate .u { display:flex; align-items:center; gap:6px; color:var(--mute); white-space:nowrap; font-size:15px; }
+  @media (max-width:480px) {
+    .rate { grid-template-columns:minmax(0,1fr); gap:5px; margin-bottom:12px; }
+    .rate .eq { display:none; } .rate .lhs::after { content:"="; color:var(--mute); margin-left:2px; }
+  }
+  @media (max-width:400px) {
+    .panel { padding:0 14px 16px; } .card-head { margin:0 -14px 16px; padding:12px 14px; }
+    .have #curseg button { font-size:14px; padding:9px 3px; } .have #curseg .ic { width:20px; height:20px; margin-right:4px; }
+  }
+  p.opt { margin:2px 0 0; color:var(--mute); font-size:13px; }
+  details.more { margin-top:14px; background:none; border:0; border-radius:0; }
+  details.more summary { padding:6px 0; font-weight:500; font-size:14px; color:var(--mute); justify-content:flex-start; }
+  details.more summary::after { margin-left:4px; }
+  details.more .body { padding:8px 0 0; }
+  .empty { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; padding:34px 18px; border:1.5px dashed var(--line); border-radius:16px; color:var(--mute); }
+  .empty .icons { display:flex; gap:10px; } .empty .icons img { height:44px; width:44px; object-fit:contain; opacity:.85; }
+  .empty .t { color:var(--text); font-weight:700; font-size:17px; } .empty .ex { font-size:14px; }
+  .rates {  margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
   .rates .cap { margin:0 0 4px; font-size:15px; font-weight:700; letter-spacing:.3px; color:var(--gold2); }
   .rates .hint { margin:0 0 12px; }
   .panel .have { background:none; border:0; padding:0; border-radius:0; }
@@ -140,7 +165,7 @@
   <div class="col-in">
 
   <section class="have">
-    <label class="cap" for="amount" data-i18n="have">ฉันมี</label>
+    <label class="cap" for="amount"><span class="step">1</span><span data-i18n="have">ฉันมี</span></label>
     <div class="have-row">
       <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1" data-i18n-aria="amountAria" aria-label="จำนวนที่มี">
       <div class="seg" id="curseg" role="group" data-i18n-aria="curAria" aria-label="สกุลที่มี">
@@ -153,14 +178,27 @@
   </section>
 
   <section class="rates">
-    <h3 class="cap" data-i18n="ratesTitle">ราคาแลกในเกม</h3>
+    <h3 class="cap"><span class="step">2</span><span data-i18n="ratesTitle">ราคาแลกในเกม</span></h3>
     <p class="hint" data-i18n="ratesHint">กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก</p>
-    <div class="grid">
-      <div class="f"><label for="act-ex">1 Divine =</label><div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any" placeholder="300"><span class="u">Exalted</span></div></div>
-      <div class="f"><label for="act-c">1 Divine =</label><div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any" placeholder="21"><span class="u">Chaos</span></div></div>
-      <div class="f"><label for="act-cex">1 Chaos =</label><div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" data-i18n-ph="cexPh"><span class="u">Exalted</span></div></div>
-      <div class="f"><label for="fee" data-i18n="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
+    <div class="rate">
+      <label class="lhs" for="act-ex"><img class="ic" data-ic="dv" alt="">1 Divine</label><span class="eq">=</span>
+      <div class="in"><input id="act-ex" type="number" inputmode="decimal" min="0" step="any" placeholder="285"><span class="u"><img class="ic" data-ic="ex" alt="">Exalted</span></div>
     </div>
+    <div class="rate">
+      <label class="lhs" for="act-c"><img class="ic" data-ic="dv" alt="">1 Divine</label><span class="eq">=</span>
+      <div class="in"><input id="act-c" type="number" inputmode="decimal" min="0" step="any" placeholder="19.25"><span class="u"><img class="ic" data-ic="c" alt="">Chaos</span></div>
+    </div>
+    <div class="rate">
+      <label class="lhs" for="act-cex"><img class="ic" data-ic="c" alt="">1 Chaos</label><span class="eq">=</span>
+      <div class="in"><input id="act-cex" type="number" inputmode="decimal" min="0" step="any" data-i18n-ph="cexPh"><span class="u"><img class="ic" data-ic="ex" alt="">Exalted</span></div>
+    </div>
+    <p class="opt" data-i18n="cexNote">ช่อง 1 Chaos ไม่บังคับ · ถ้ากรอก จะเห็นว่าแลกผ่านสกุลที่สามคุ้มกว่าไหม</p>
+    <details class="more">
+      <summary><span data-i18n="moreTitle">ตัวเลือกเพิ่มเติม</span></summary>
+      <div class="body">
+        <div class="f"><label for="fee" data-i18n="fee">ส่วนต่างต่อการแลก 1 ครั้ง</label><div class="in"><input id="fee" type="number" inputmode="decimal" min="0" max="50" step="any" value="0"><span class="u">%</span></div></div>
+      </div>
+    </details>
   </section>
   </div>
   <div class="col-out">
@@ -183,7 +221,8 @@ const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
     cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", ratesTitle: "ราคาแลกในเกม", ratesHint: "กรอกราคาจากหน้า Exchange ในเกม ณ ตอนที่จะแลก",
-    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", cexPh: "คำนวณให้",
+    fee: "ส่วนต่างต่อการแลก 1 ครั้ง", cexPh: "คำนวณให้", cexNote: "ช่อง 1 Chaos ไม่บังคับ · ถ้ากรอก จะเห็นว่าแลกผ่านสกุลที่สามคุ้มกว่าไหม", moreTitle: "ตัวเลือกเพิ่มเติม (ส่วนต่าง)", stStale: " · ราคาอาจเปลี่ยนแล้ว",
+    emptyT: "กรอกราคาแลกในเกมก่อน", emptyD: "ผลลัพธ์จะขึ้นตรงนี้ทันที", emptyEx: "เช่น 1 Divine = 285 Exalted · 1 Divine = 19.25 Chaos",
     fill: "กรอกจำนวนที่มี และราคา 1 Divine เป็น Exalted กับ Chaos ให้ครบก่อน",
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคาที่กรอก", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
@@ -194,7 +233,8 @@ const I18N = {
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
     cardTitle: "Currency Ratio Check", ratesTitle: "In-game prices", ratesHint: "Enter the prices from the in-game Exchange at the moment you swap",
-    fee: "Spread per swap", cexPh: "auto",
+    fee: "Spread per swap", cexPh: "auto", cexNote: "The 1 Chaos field is optional · fill it to see whether swapping through the third currency pays off", moreTitle: "More options (spread)", stStale: " · prices may be outdated",
+    emptyT: "Enter the in-game prices first", emptyD: "Your result will appear here right away", emptyEx: "e.g. 1 Divine = 285 Exalted · 1 Divine = 19.25 Chaos",
     fill: "Enter the amount you have and the price of 1 Divine in Exalted and Chaos first.",
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs your prices", bestVia: " · via {m} beats a direct swap",
@@ -207,7 +247,11 @@ let LANG = "th";
 try { const l = localStorage.getItem("exiletools-lang"); if (l === "th" || l === "en") LANG = l; } catch (e) {}
 const t = (k, v = {}) => (I18N[LANG][k] ?? I18N.th[k] ?? k).replace(/\{(\w+)\}/g, (m, n) => (n in v ? v[n] : m));
 let ratesAt = null;   // when the user last typed a price (ISO), saved with the values
-function paintStatus() { $("status").textContent = ratesAt ? t("stAt", { d: fmtAt(ratesAt) }) : t("stNone"); }
+function paintStatus() {
+  const stale = ratesAt && Date.now() - new Date(ratesAt) > 2 * 3600e3;   // prices typed more than 2 hours ago
+  $("status").className = "status" + (stale ? " warn" : "");
+  $("status").textContent = ratesAt ? t("stAt", { d: fmtAt(ratesAt) }) + (stale ? t("stStale") : "") : t("stNone");
+}
 function applyLang() {
   document.documentElement.lang = LANG;
   document.title = (IS_DEV ? "[DEV] " : "") + t("title");
@@ -256,6 +300,7 @@ const pct = g => (g >= 0 ? "+" : "") + (g * 100).toFixed(2) + "%";
 const gcls = g => g > 0.00005 ? "pos" : g < -0.00005 ? "neg" : "zero";
 const curp = n => `<span class="cur-${n}">${FULL[n]}</span>`;
 const cur = n => `<span class="cur-${n}"><img class="ic" src="${ICON[n]}" alt="">${FULL[n]}</span>`;
+document.querySelectorAll("img[data-ic]").forEach(i => { i.src = ICON[i.dataset.ic]; });
 document.querySelectorAll("#curseg button").forEach(b => { b.innerHTML = `<img class="ic" src="${ICON[b.dataset.cur]}" alt="">${FULL[b.dataset.cur]}`; });
 
 function render() {
@@ -263,7 +308,7 @@ function render() {
   const have = $("have").value;
   document.querySelectorAll("#curseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
   const amount = num("amount"), actEx = num("act-ex"), actC = num("act-c");
-  if (!amount || !actEx || !actC) { out.innerHTML = `<div class="reco"><div class="sub">${t("fill")}</div></div>`; return; }
+  if (!amount || !actEx || !actC) { out.innerHTML = `<div class="empty"><div class="icons">${NAMES.map(n => `<img src="${ICON[n]}" alt="">`).join("")}</div><div class="t">${t("emptyT")}</div><div>${t("emptyD")}</div><div class="ex">${t("emptyEx")}</div></div>`; return; }
   const fee = Math.max(0, parseFloat($("fee").value) || 0);
   const r = compute({ amount, have, midEx: actEx, midC: actC, actEx, actC, actCex: num("act-cex"), fee });
   const [best, second] = r.targets;
@@ -299,6 +344,8 @@ try {
   SAVED.forEach(i => { if (sv[i] != null) $(i).value = sv[i]; });
   if (sv.ratesAt) ratesAt = sv.ratesAt;
 } catch (e) {}
+if (parseFloat($("fee").value) > 0) document.querySelector("details.more").open = true;
+document.querySelectorAll("input[type=number]").forEach(el => el.addEventListener("focus", () => el.select()));
 const save = () => { try { localStorage.setItem("exiletools", JSON.stringify({ ...Object.fromEntries(SAVED.map(i => [i, $(i).value])), ratesAt })); } catch (e) {} };
 document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => {
   if (RATE_IDS.includes(el.id)) { ratesAt = RATE_IDS.some(i => $(i).value) ? new Date().toISOString() : null; paintStatus(); }   // remember when the prices were typed
