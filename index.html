@@ -87,6 +87,7 @@
   .sec:first-child { margin-top:2px; }
   .hint { color:var(--mute); font-size:14px; }
   .status.ok { color:var(--good); } .status.err { color:var(--bad); } .status.warn { color:#e0b24a; }
+  #nlink { color:var(--gold); text-decoration:none; } #nlink:hover { text-decoration:underline; }
   .priceline { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; margin-top:14px; color:var(--mute); font-size:14px; }
   body { display:flex; flex-direction:column; min-height:100vh; }
   main { flex:1 0 auto; width:100%; }
@@ -138,6 +139,7 @@
   <div class="priceline">
     <span id="status" class="status"></span>
     <span id="midline"></span>
+    <a id="nlink" target="_blank" rel="noopener" data-i18n="ninja">เปิดดูบน poe.ninja ↗</a>
   </div>
 
   <details id="adv">
@@ -182,7 +184,7 @@ const I18N = {
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคากลาง", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
     swapTo: "แลกเป็น", bestTag: "ดีที่สุด", direct: "ตรง", via: "ผ่าน",
     loopWin: "วนแลก {p} ได้กลับมา {g} ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)", loopNone: "วนแลกครบรอบไม่มีกำไร (ดีสุด {g})",
-    stLoading: "กำลังโหลดราคา...", stAt: "ดึงราคาจาก poe.ninja ล่าสุด {d}", today: "วันนี้", stErr: "โหลดราคาไม่ได้ ({e}) · กรอกราคาเองได้",
+    ninja: "เปิดดูบน poe.ninja ↗", stLoading: "กำลังโหลดราคา...", stAt: "ดึงราคาจาก poe.ninja ล่าสุด {d}", today: "วันนี้", stErr: "โหลดราคาไม่ได้ ({e}) · กรอกราคาเองได้",
   },
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
@@ -195,7 +197,7 @@ const I18N = {
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs reference", bestVia: " · via {m} beats a direct swap",
     swapTo: "Swap to", bestTag: "Best", direct: "Direct", via: "via",
     loopWin: "Looping {p} returns {g} per round (in-game prices disagree)", loopNone: "Looping back gives no profit (best {g})",
-    stLoading: "Loading prices...", stAt: "Prices from poe.ninja, last fetched {d}", today: "today", stErr: "Could not load prices ({e}) · enter them by hand",
+    ninja: "View on poe.ninja ↗", stLoading: "Loading prices...", stAt: "Prices from poe.ninja, last fetched {d}", today: "today", stErr: "Could not load prices ({e}) · enter them by hand",
   },
 };
 let LANG = "th";
@@ -253,7 +255,13 @@ const curp = n => `<span class="cur-${n}">${FULL[n]}</span>`;
 const cur = n => `<span class="cur-${n}"><img class="ic" src="${ICON[n]}" alt="">${FULL[n]}</span>`;
 document.querySelectorAll("#curseg button").forEach(b => { b.innerHTML = `<img class="ic" src="${ICON[b.dataset.cur]}" alt="">${FULL[b.dataset.cur]}`; });
 
+function ninjaLink() {
+  const id = $("league").value, a = $("nlink");
+  a.hidden = !id;
+  a.href = "https://poe.ninja/poe2/economy/" + id.toLowerCase().replace(/[^a-z0-9]/g, "") + "/currency";   // "Conquerors of Wraeclast" -> conquerorsofwraeclast
+}
 function render() {
+  ninjaLink();
   const out = $("result");
   const have = $("have").value;
   document.querySelectorAll("#curseg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.cur === have));
