@@ -94,6 +94,10 @@
   .hint { color:var(--mute); font-size:14px; }
   .status.ok { color:var(--good); } .status.err { color:var(--bad); } .status.warn { color:#e0b24a; }
   #nlink { color:var(--gold); text-decoration:none; } #nlink:hover { text-decoration:underline; }
+  .card { background:linear-gradient(180deg,var(--panel),#14110d); border:1px solid var(--line); border-radius:18px; padding:0 18px 18px; margin-bottom:6px; }
+  .card-title { margin:0 -18px 16px; padding:13px 18px; font-size:16px; font-weight:700; letter-spacing:.4px; color:var(--gold2); border-bottom:1px solid var(--line); background:rgba(214,170,80,.06); border-radius:18px 18px 0 0; }
+  .card .have { background:none; border:0; padding:0; border-radius:0; }
+  .card #amount { font-size:30px; }
   .layout { display:flex; flex-direction:column; }
   .col-in, .col-out { display:contents; }           /* narrow screens: one column, order below */
   .have { order:1; } .col-out > #result { order:2; } .priceline { order:3; } #adv { order:4; }
@@ -135,6 +139,8 @@
   </header>
   <div class="orn"></div>
 
+  <section class="card">
+  <h2 class="card-title" data-i18n="cardTitle">เช็กอัตราแลกเปลี่ยน Currency</h2>
   <div class="layout">
   <div class="col-in">
 
@@ -179,6 +185,7 @@
   </div>
   </div>
   </div>
+  </section>
 </main>
 
 <footer>
@@ -193,7 +200,7 @@
 const I18N = {
   th: {
     title: "ExileTools · แลก Currency PoE2", have: "ฉันมี", amountAria: "จำนวนที่มี", curAria: "สกุลที่มี",
-    advTitle: "ราคาในเกม และส่วนต่าง", advSub: "ไม่กรอก = ใช้ราคากลาง",
+    cardTitle: "เช็กอัตราแลกเปลี่ยน Currency", advTitle: "ราคาในเกม และส่วนต่าง", advSub: "ไม่กรอก = ใช้ราคากลาง",
     advHint: "กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน",
     fee: "ส่วนต่างต่อการแลก 1 ครั้ง", refTitle: "ราคากลาง (มูลค่าอ้างอิง)", league: "ลีก",
     refNote: "ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้",
@@ -206,7 +213,7 @@ const I18N = {
   },
   en: {
     title: "ExileTools · PoE2 Currency Swap", have: "I have", amountAria: "Amount you have", curAria: "Currency you have",
-    advTitle: "In-game prices & spread", advSub: "Leave blank = use reference price",
+    cardTitle: "Currency Ratio Check", advTitle: "In-game prices & spread", advSub: "Leave blank = use reference price",
     advHint: "Fill in only the pairs where the in-game Exchange price differs from the reference price. Profit comes from pairs whose prices disagree.",
     fee: "Spread per swap", refTitle: "Reference price", league: "League",
     refNote: "Reference prices update automatically about every 30 minutes. If loading fails, enter them by hand.",
