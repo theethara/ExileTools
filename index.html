@@ -64,8 +64,6 @@
   .route { color:var(--mute); font-size:14px; margin-top:8px; }
   .route b { color:var(--text); font-weight:600; }
 
-  .loop { margin:12px 2px 0; font-size:15px; color:var(--mute); }
-  .loop b.pos { color:var(--good); }
 
   /* ส่วนพับ */
   details { margin-top:18px; background:var(--panel); border:1px solid var(--line); border-radius:16px; }
@@ -237,7 +235,6 @@ const I18N = {
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคาที่กรอก", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
     swapTo: "แลกเป็น", bestTag: "ดีที่สุด", direct: "ตรง", via: "ผ่าน",
-    loopWin: "วนแลก {p} ได้กลับมา {g} ต่อรอบ (ราคาในเกมเบี้ยวจากกัน)",
     stAt: "กรอกราคาไว้เมื่อ {d}", stNone: "ยังไม่มีเวลาที่กรอกราคา", today: "วันนี้",
   },
   en: {
@@ -249,7 +246,6 @@ const I18N = {
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs your prices", bestVia: " · via {m} beats a direct swap",
     swapTo: "Swap to", bestTag: "Best", direct: "Direct", via: "via",
-    loopWin: "Looping {p} returns {g} per round (in-game prices disagree)",
     stAt: "Prices entered {d}", stNone: "No entry time yet", today: "today",
   },
 };
@@ -297,11 +293,7 @@ function compute({ amount, have, midEx, midC, actEx, actC, actCex, fee }) {
     const got = useVia ? via : direct;
     return { t, m, direct, via, useVia, got, gain: got * V[t] / (amount * V[have]) - 1 };
   }).sort((x, y) => y.gain - x.gain);
-  const [p, q] = others;
-  const loop = dir => { const [x, y] = dir ? [p, q] : [q, p]; return R[have][x] * R[x][y] * R[y][have] * keep ** 3 - 1; };
-  const l1 = loop(true), l2 = loop(false);
-  const cycle = l1 >= l2 ? { path: [have, p, q, have], gain: l1 } : { path: [have, q, p, have], gain: l2 };
-  return { targets, cycle };
+  return { targets };
 }
 
 // ===== แสดงผล =====
@@ -334,11 +326,7 @@ function render() {
       <span class="gain ${gcls(x.gain)}">${pct(x.gain)}</span>
       <div class="route">${route(x)}<br>${t("direct")} <b class="num">${fmt(x.direct)}</b> · ${t("via")} ${FULL[x.m]} <b class="num">${fmt(x.via)}</b></div>
     </div>`).join("");
-  const cy = r.cycle;
-  const loop = cy.gain > 0.00005   // show the loop line only when a round trip really makes a profit
-    ? `<div class="loop">${t("loopWin", { p: cy.path.map(curp).join(" → "), g: `<b class="pos">${pct(cy.gain)}</b>` })}</div>`
-    : "";
-  out.innerHTML = `<div class="reco">${reco}</div><div class="cards">${cards}</div>${loop}`;
+  out.innerHTML = `<div class="reco">${reco}</div><div class="cards">${cards}</div>`;
 }
 
 const fmtAt = iso => {
