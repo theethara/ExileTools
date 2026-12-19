@@ -37,7 +37,7 @@ jobs:
           sed -i "s/__VERSION__/$(tr -d '\r\n' < main/VERSION)/" site/index.html
           sed -i "s/__VERSION__/$(tr -d '\r\n' < dev/VERSION)-dev/" site/dev/index.html
           (cd site && python ../main/fetch_rates.py)
-          cp site/rates.json site/dev/rates.json
+          if cmp -s main/fetch_rates.py dev/fetch_rates.py; then cp site/rates.json site/dev/rates.json; else (cd site/dev && python ../../dev/fetch_rates.py); fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

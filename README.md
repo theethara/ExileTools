@@ -26,4 +26,4 @@ Current version: see `VERSION`. History: see [CHANGELOG.md](CHANGELOG.md). Each 
 
 `.github/workflows/deploy.yml` builds one site from both branches (main at `/`, dev at `/dev/`), fetches fresh prices from poe.ninja into `rates.json` (not committed), and publishes to GitHub Pages. It runs on every push to `main` or `dev` and every 30 minutes.
 
-`fetch_rates.py` follows the [poe.ninja API guidelines](https://poe.ninja/docs/api): a descriptive User-Agent with a contact link, low request volume, and the current league is detected from poe.ninja (set the `LEAGUE` environment variable to force one).
+`fetch_rates.py` follows the [poe.ninja API guidelines](https://poe.ninja/docs/api): a descriptive User-Agent with a contact link, low request volume, and prices are fetched for the current challenge league and its Hardcore version (both detected from poe.ninja).

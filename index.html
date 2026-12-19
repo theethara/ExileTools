@@ -57,8 +57,8 @@
   .card.best { border-color:var(--gold); box-shadow:0 0 0 1px rgba(217,178,90,.35), 0 8px 24px rgba(217,178,90,.08); }
   .card .tag { position:absolute; top:12px; right:14px; font-size:12px; font-weight:700; color:#1a1408; background:var(--gold); padding:1px 9px; border-radius:99px; }
   .card .to { font-size:15px; color:var(--mute); }
-  .card .amt { font-size:34px; font-weight:700; line-height:1.15; margin:2px 0; word-break:break-all; }
-  .card .amt small { font-size:18px; font-weight:600; margin-left:4px; }
+  .card .amt { font-size:34px; font-weight:700; line-height:1.15; margin:2px 0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:7px; overflow-wrap:anywhere; }
+  .card .amt small { font-size:18px; font-weight:600; white-space:nowrap; }
   .gain { display:inline-block; font-weight:700; font-size:15px; padding:1px 10px; border-radius:99px; background:var(--panel2); }
   .gain.pos { color:var(--good); } .gain.neg { color:var(--bad); } .gain.zero { color:var(--mute); }
   .route { color:var(--mute); font-size:14px; margin-top:8px; }
@@ -91,6 +91,9 @@
   button.link { font:inherit; font-size:14px; background:transparent; color:var(--gold); border:1px solid var(--line); border-radius:8px; padding:3px 12px; cursor:pointer; }
   body { display:flex; flex-direction:column; min-height:100vh; }
   main { flex:1 0 auto; width:100%; }
+  .leaguepick { display:flex; align-items:center; gap:8px; flex:1 1 100%; min-width:0; max-width:100%; }
+  .leaguepick select { flex:1 1 0; min-width:0; width:100%; text-overflow:ellipsis; font:inherit; font-size:16px; color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:7px 10px; outline:none; }
+  .leaguepick select:focus { border-color:var(--gold); }
   footer { width:100%; max-width:600px; margin:0 auto; padding:0 16px 26px; text-align:center; color:var(--mute); font-size:12.5px; line-height:1.65; }
   footer .orn { margin:30px 0 16px; }
   footer p { margin:0 0 6px; }
@@ -126,6 +129,7 @@
   <section id="result" aria-live="polite"></section>
 
   <div class="priceline">
+    <span class="leaguepick"><label for="league" data-i18n="league">ลีก</label> <select id="league" aria-label="League"></select></span>
     <span id="status" class="status"></span>
     <span id="midline"></span>
     <button id="fetch" type="button" class="link" data-i18n="reload">โหลดราคาใหม่</button>
@@ -145,9 +149,8 @@
       <div class="grid">
         <div class="f"><label for="mid-ex">1 Divine =</label><div class="in"><input id="mid-ex" type="number" inputmode="decimal" min="0" step="any" value="300"><span class="u">Exalted</span></div></div>
         <div class="f"><label for="mid-c">1 Divine =</label><div class="in"><input id="mid-c" type="number" inputmode="decimal" min="0" step="any" value="21.35"><span class="u">Chaos</span></div></div>
-        <div class="f"><label for="league" data-i18n="league">ลีก</label><div class="in"><input id="league" type="text" value="Conquerors of Wraeclast" readonly></div></div>
       </div>
-      <p class="hint" data-i18n="refNote">ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที (ลีกปัจจุบันหาให้เอง) · โหลดไม่ได้ก็กรอกเองได้</p>
+      <p class="hint" data-i18n="refNote">ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้</p>
     </div>
   </details>
 
@@ -168,7 +171,7 @@ const I18N = {
     advTitle: "ราคาในเกม และส่วนต่าง", advSub: "ไม่กรอก = ใช้ราคากลาง",
     advHint: "กรอกเฉพาะคู่ที่ราคาบนหน้า Exchange ในเกมไม่ตรงกับราคากลาง กำไรมาจากคู่ที่ราคาเบี้ยวจากกัน",
     fee: "ส่วนต่างต่อการแลก 1 ครั้ง", refTitle: "ราคากลาง (มูลค่าอ้างอิง)", league: "ลีก",
-    refNote: "ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที (ลีกปัจจุบันหาให้เอง) · โหลดไม่ได้ก็กรอกเองได้",
+    refNote: "ราคากลางอัปเดตอัตโนมัติทุก ~30 นาที · โหลดไม่ได้ก็กรอกเองได้ · โหลดไม่ได้ก็กรอกเองได้",
     fill: "กรอกจำนวนที่มี และราคากลางให้ครบก่อน", mid: "ราคากลาง:",
     tieBig: "แลกเป็น {a} หรือ {b} ได้เท่ากัน", tieSub: "มูลค่าใกล้เคียงกัน เลือกตามที่อยากได้",
     bestBig: "แนะนำ: แลกเป็น {a} ★", bestSub: "ได้ {n} {name} · มูลค่า {g} เทียบราคากลาง", bestVia: " · ผ่าน {m} ได้มากกว่าแลกตรง",
@@ -181,7 +184,7 @@ const I18N = {
     advTitle: "In-game prices & spread", advSub: "Leave blank = use reference price",
     advHint: "Fill in only the pairs where the in-game Exchange price differs from the reference price. Profit comes from pairs whose prices disagree.",
     fee: "Spread per swap", refTitle: "Reference price", league: "League",
-    refNote: "Reference prices update automatically about every 30 minutes, and the current league is detected automatically. If loading fails, enter them by hand.",
+    refNote: "Reference prices update automatically about every 30 minutes. If loading fails, enter them by hand.",
     fill: "Enter the amount you have and the reference prices first.", mid: "Reference:",
     tieBig: "Swapping to {a} or {b} is about equal", tieSub: "Similar value — pick whichever you prefer",
     bestBig: "Best: swap to {a} ★", bestSub: "You get {n} {name} · value {g} vs reference", bestVia: " · via {m} beats a direct swap",
@@ -276,13 +279,27 @@ function render() {
 }
 
 // ===== โหลดราคา (rates.json ที่ GitHub Actions อัปเดต) =====
+let DATA = [];
+const leagueLabel = l => l.name.replace(/^HC /, "") + " · " + (l.kind === "hardcore" ? "Hardcore" : "Softcore");
+function fillLeagues() {
+  const sel = $("league");
+  sel.innerHTML = DATA.map(l => `<option value="${l.id}">${leagueLabel(l)}</option>`).join("");
+  let want = null; try { want = localStorage.getItem("exiletools-league"); } catch (e) {}
+  sel.value = DATA.some(l => l.id === want) ? want : DATA[0].id;
+}
+function applyLeague() {
+  const l = DATA.find(x => x.id === $("league").value) || DATA[0];
+  $("mid-ex").value = l.dv_ex; $("mid-c").value = l.dv_c;
+}
+
 async function fetchRates() {
   setStatus("", "stLoading");
   try {
     const res = await fetch("rates.json?" + Date.now());
     if (!res.ok) throw new Error(res.status);
     const d = await res.json();
-    $("mid-ex").value = d.dv_ex; $("mid-c").value = d.dv_c; $("league").value = d.league;
+    DATA = d.leagues || [{ id: d.league, name: d.league, kind: "softcore", dv_ex: d.dv_ex, dv_c: d.dv_c }];   // รูปแบบเก่า = ลีกเดียว
+    fillLeagues(); applyLeague();
     const mins = Math.max(0, Math.round((Date.now() - new Date(d.updated)) / 60000));
     if (mins < 90) setStatus("ok", "stMins", { n: mins });
     else setStatus("ok", "stDate", { d: new Date(d.updated).toLocaleString(LANG === "th" ? "th-TH" : "en-US") });
@@ -292,13 +309,14 @@ async function fetchRates() {
   }
 }
 
-const SAVED = ["amount", "have", "league", "mid-ex", "mid-c", "act-ex", "act-c", "act-cex", "fee"];
+const SAVED = ["amount", "have", "mid-ex", "mid-c", "act-ex", "act-c", "act-cex", "fee"];
 try { const s = JSON.parse(localStorage.getItem("exiletools") || "{}"); SAVED.forEach(i => { if (s[i] != null) $(i).value = s[i]; }); } catch (e) {}
 if (["act-ex", "act-c", "act-cex"].some(i => $(i).value) || parseFloat($("fee").value) > 0) $("adv").open = true;
 const save = () => { try { localStorage.setItem("exiletools", JSON.stringify(Object.fromEntries(SAVED.map(i => [i, $(i).value])))); } catch (e) {} };
 document.querySelectorAll("input").forEach(el => el.addEventListener("input", () => { save(); render(); }));
 document.querySelectorAll("#curseg button").forEach(b => b.addEventListener("click", () => { $("have").value = b.dataset.cur; save(); render(); }));
 $("fetch").addEventListener("click", fetchRates);
+$("league").addEventListener("change", () => { try { localStorage.setItem("exiletools-league", $("league").value); } catch (e) {} applyLeague(); render(); });
 document.querySelectorAll("#lang button").forEach(b => b.addEventListener("click", () => { LANG = b.dataset.lang; try { localStorage.setItem("exiletools-lang", LANG); } catch (e) {} applyLang(); }));
 applyLang();
 fetchRates();
