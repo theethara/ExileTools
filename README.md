@@ -1,6 +1,6 @@
 # ExileTools
 
-Currency swap calculator for Path of Exile 2 (Divine / Exalted / Chaos): enter what you hold and the exchange prices you see in game, and it tells you which swap gives you the most.
+Tools for Path of Exile 2. Current tool: a currency swap calculator (Divine / Exalted / Chaos): enter what you hold and the exchange prices you see in game, and it tells you which swap gives you the most. More tools may be added.
 
 - Prod: https://theethara.github.io/ExileTools/
 - Dev: https://theethara.github.io/ExileTools/dev/
