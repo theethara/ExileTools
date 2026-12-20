@@ -8,6 +8,7 @@ Every pull request from `dev` to `main` bumps `VERSION` and adds an entry here.
 
 First pre-release, for the owner to test alone.
 
+- New home page: choose a tool from a list of cards (Thai / English). The currency calculator now lives at its own page `currency/` with a "← All tools" link back. More tools can be added as more cards.
 - Currency swap calculator for Divine (dv), Exalted (ex) and Chaos (c): enter what you hold and the in-game prices, and for each currency you could want it compares swapping directly with going through the third currency, shows which way gives more and by how much.
 - You enter the in-game exchange prices yourself (1 Divine in Chaos, 1 Divine in Exalted and 1 Chaos in Exalted) with - / + buttons and a Clear all button. The page remembers the values and shows when you entered them. No prices are fetched from any website.
 - On wide screens (900px and up) the page uses two columns: inputs on the left, results on the right, inside one card with a title bar.

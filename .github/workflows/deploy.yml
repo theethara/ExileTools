@@ -28,9 +28,11 @@ jobs:
         run: |
           mkdir -p site/dev
           cp main/index.html site/
+          [ -d main/currency ] && cp -r main/currency site/
           cp dev/index.html site/dev/
-          sed -i "s/__VERSION__/$(tr -d '\r\n' < main/VERSION)/" site/index.html
-          sed -i "s/__VERSION__/$(tr -d '\r\n' < dev/VERSION)-dev/" site/dev/index.html
+          cp -r dev/currency site/dev/
+          find site -name index.html -not -path 'site/dev/*' -exec sed -i "s/__VERSION__/$(tr -d '\r\n' < main/VERSION)/" {} +
+          find site/dev -name index.html -exec sed -i "s/__VERSION__/$(tr -d '\r\n' < dev/VERSION)-dev/" {} +
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

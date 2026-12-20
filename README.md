@@ -24,4 +24,4 @@ Current version: see `VERSION`. History: see [CHANGELOG.md](CHANGELOG.md). Each 
 
 ## How it deploys
 
-`.github/workflows/deploy.yml` builds one site from both branches (main at `/`, dev at `/dev/`) and publishes it to GitHub Pages on every push to `main` or `dev`. The page is a single static `index.html`; there are no prices fetched from anywhere. You enter the in-game exchange prices yourself, and the page remembers them and when you entered them (in your browser only).
+`.github/workflows/deploy.yml` builds one site from both branches (main at `/`, dev at `/dev/`) and publishes it to GitHub Pages on every push to `main` or `dev`. The site is static: `index.html` is the home page (tool list) and each tool is its own folder with an `index.html` (currently `currency/`); there are no prices fetched from anywhere. You enter the in-game exchange prices yourself, and the page remembers them and when you entered them (in your browser only).
